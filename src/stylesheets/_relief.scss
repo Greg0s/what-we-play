@@ -1,0 +1,48 @@
+@use "sass:math";
+@use "sass:list";
+@use "./variables" as *;
+
+/*
+ * The page in 3D (see src/relief/): with the glasses on, every hard shadow
+ * becomes the side of a slab, one 1 px step at a time, so its diagonal edges
+ * fill in, and the keys get a side wall under their face. CSS only, on the
+ * element itself: no preserve-3d, no extra markup, so it costs a 3D visitor
+ * nothing more than a few shadows and 2D does not change at all.
+ *
+ * Every hard shadow goes through these two mixins, its states (hover, active,
+ * featured…) included: the 3D rule is more specific than any flat one, so a
+ * state written as a plain box-shadow would lose to the element's 3D rest.
+ */
+
+/* The offset shadow (x, y) as a solid slab: one shadow per pixel of depth. */
+@function slab($x, $y, $color) {
+  $n: math.ceil(math.max(math.abs(math.div($x, 1px)), math.abs(math.div($y, 1px))));
+  @if $n == 0 {
+    @return 0 0 0 $color;
+  }
+  $steps: ();
+  @for $i from 1 through $n {
+    $steps: list.append($steps, (math.div($x * $i, $n) math.div($y * $i, $n) 0 $color), $separator: comma);
+  }
+  @return $steps;
+}
+
+@mixin hard-shadow($x, $y, $color) {
+  box-shadow: $x $y 0 $color;
+
+  :root[data-relief="3d"] & {
+    box-shadow: slab($x, $y, $color);
+  }
+}
+
+/* A key's depth $d under its face. In 3D the top of that depth is the key's side wall (--key-wall), inset by
+   the key's border so the outline runs down its edges, and the rest its ink bottom edge. */
+@mixin key-depth($d, $line: $ink, $border: 2.5px) {
+  box-shadow: 0 $d 0 $line;
+
+  :root[data-relief="3d"] & {
+    box-shadow:
+      0 $d 0 (-$border) var(--key-wall, #d5cbe0),
+      0 $d 0 $line;
+  }
+}

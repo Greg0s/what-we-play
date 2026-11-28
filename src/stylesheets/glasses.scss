@@ -1,4 +1,5 @@
 @use "./variables" as *;
+@use "./relief" as *;
 
 /*
  * The 2D/3D switch: cardboard 3D glasses in a nav button (same build as
@@ -16,26 +17,26 @@
   background: var(--color-card);
   color: var(--color-text);
   border: 2px solid var(--color-line);
-  box-shadow: 3px 3px 0 var(--color-shadow);
+  @include hard-shadow(3px, 3px, var(--color-shadow));
   transition:
     transform 0.12s ease,
     box-shadow 0.12s ease;
 
   &:hover {
     transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--color-shadow);
+    @include hard-shadow(4px, 4px, var(--color-shadow));
   }
 
   &:active,
   &.is-3d,
   &.is-3d:active {
     transform: translate(3px, 3px);
-    box-shadow: 0 0 0 var(--color-shadow);
+    @include hard-shadow(0px, 0px, var(--color-shadow));
   }
 
   &.is-3d:hover {
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--color-shadow);
+    @include hard-shadow(1px, 1px, var(--color-shadow));
   }
 
   svg {
@@ -108,7 +109,7 @@
   background: $ink;
   color: #ffffff;
   border: 2px solid var(--color-line);
-  box-shadow: 2px 2px 0 var(--color-shadow);
+  @include hard-shadow(2px, 2px, var(--color-shadow));
   font-family: "Honk", system-ui;
   font-weight: 400;
   font-size: 19px;
@@ -152,7 +153,7 @@
 @media (hover: none) {
   .sw-specs:hover {
     transform: none;
-    box-shadow: 3px 3px 0 var(--color-shadow);
+    @include hard-shadow(3px, 3px, var(--color-shadow));
   }
 
   .sw-specs:active,
@@ -160,7 +161,7 @@
   .sw-specs.is-3d:hover,
   .sw-specs.is-3d:active {
     transform: translate(3px, 3px);
-    box-shadow: 0 0 0 var(--color-shadow);
+    @include hard-shadow(0px, 0px, var(--color-shadow));
   }
 }
 

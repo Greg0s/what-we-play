@@ -95,4 +95,28 @@ test.describe("2D / 3D glasses", () => {
       }
     });
   }
+
+  test("the « Coup de cœur » and the empty state follow the glasses", async ({ page }) => {
+    await page.goto("/games-for-4-players/");
+    const search = page.getByPlaceholder(en.catalogue.searchPlaceholder);
+    await search.fill("zzzznotagame");
+    // In 2D, only the crying screen: no box around it, no pawns.
+    await expect(page.locator(".empty .mini")).toBeVisible();
+    await expect(page.locator(".empty-tv__side")).toBeHidden();
+    await expect(page.locator(".empty-pawn")).toHaveCount(2);
+    await expect(page.locator(".empty-pawn").first()).toBeHidden();
+
+    await page.getByRole("button", { name: en.relief.to3d }).click();
+    await expect(page.locator(".empty .mini")).toBeVisible();
+    await expect(page.locator(".empty-tv__side")).toBeVisible();
+    await expect(page.locator(".empty-pawn").first()).toBeVisible();
+
+    // The week's pick, if it fits 4 players, shows its little Mac instead of the flat TV.
+    await search.fill("");
+    const featured = page.locator(".game.is-featured");
+    if ((await featured.count()) > 0) {
+      await expect(featured.locator(".mini-mac")).toBeVisible();
+      await expect(featured.locator("svg.mini-tv")).toBeHidden();
+    }
+  });
 });

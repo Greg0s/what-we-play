@@ -75,7 +75,7 @@ twice, in Chromium and in WebKit (Safari's engine); CI installs both, and
 `--project=chromium` skips WebKit where it isn't installed. The exhaustive
 SEO audit across all 33 pages is still `scripts/check-seo.js`, which gates
 the build — the e2e suite only smoke-tests a few representative pages, plus
-the keypad, the options and genres, the « New » tags, option and TV announcement (a returning visitor is faked through `localStorage`), the « Coup de cœur » (its note tests skip while no game has one, and the no-note test skips once one does), the manifest, icon and launch-screen sizes, the app opening offline (Chromium only), the draw (drawer and phone screen, no repeats), the
+the keypad, the options and genres, the « New » tags, option and TV announcement (a returning visitor is faked through `localStorage`), the « Coup de cœur » (its note tests skip while no game has one, and the no-note test skips once one does), the « Coup de cœur »'s and the empty state's 3D drawings, the manifest, icon and launch-screen sizes, the app opening offline (Chromium only), the draw (drawer and phone screen, no repeats), the
 3D glasses, the install invitation (who sees it and when, through a faked
 `beforeinstallprompt` and an iPhone user agent, on Playwright's clock), and four layout guards: the TV's call stays inside its screen at
 every player count, the H1 holds on two lines above the keypad in every
@@ -272,7 +272,14 @@ logic in `src/theme/config.ts` changes, update that inline script by hand.
 
 The TV is flat by default; the 3D glasses in the top bar (`GlassesSwitch`)
 turn it into a CSS 3D Mac with one pawn per player, and the floppy gains
-thickness. Nothing else on the page changes. The choice lives in
+thickness. The rest of the page gains volume too: every hard shadow becomes
+a solid slab and the keys a side wall (`src/stylesheets/_relief.scss`: write
+any new hard shadow, and each of its states, with its `hard-shadow` or
+`key-depth` mixin, since the 3D rule outranks a plain `box-shadow`), the
+« Coup de cœur »'s small TV becomes a little Mac that turns while its card is
+hovered, and the empty state's crying screen is the front of a Mac with two
+slumped pawns beside it (`games.scss`). All of it is CSS under
+`data-relief="3d"`, so 2D is untouched. The choice lives in
 `src/relief/` (`ReliefProvider`, `useRelief`) like the theme: `localStorage`
 (`what-we-play:relief`), `data-relief="3d"` on `<html>`, and the same inline
 script in `index.html` sets it before the first paint — keep its key in step

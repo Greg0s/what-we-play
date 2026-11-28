@@ -183,11 +183,23 @@ function TvNote({ id, featured, note }: { id: string; featured: Featured; note: 
 const HEART =
   "M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z";
 
-/** The mascot, small and seen from the front, with hearts for eyes. */
+/** The mascot, small and seen from the front, with hearts for eyes; in 3D, a little Mac (see `MiniMac`). */
 function MiniTv() {
   return (
-    <svg className="mini-tv" viewBox="0 0 46 44" width="46" height="44" aria-hidden="true" focusable="false">
-      <rect x="5" y="5" width="38" height="38" rx="3" className="mini-tv__shadow" />
+    <>
+      <svg className="mini-tv relief-2d" viewBox="0 0 46 44" width="46" height="44" aria-hidden="true" focusable="false">
+        <rect x="5" y="5" width="38" height="38" rx="3" className="mini-tv__shadow" />
+        <MiniTvFace />
+      </svg>
+      <MiniMac />
+    </>
+  );
+}
+
+/** The front of the small TV, in the flat drawing's units (outline from 1 to 41). */
+function MiniTvFace() {
+  return (
+    <>
       <rect x="2" y="2" width="38" height="38" rx="3" fill="#5fcde8" stroke="#17121c" strokeWidth="2" />
       <rect x="6" y="6" width="30" height="22" rx="4" fill="#3db2d6" stroke="#17121c" strokeWidth="1.6" />
       <rect x="9" y="8.5" width="24" height="17" rx="3" fill="#05121f" />
@@ -202,6 +214,26 @@ function MiniTv() {
       <line x1="2" y1="32" x2="40" y2="32" stroke="#17121c" strokeWidth="1.6" />
       <circle cx="8" cy="36" r="2" fill="#ffe14d" stroke="#17121c" strokeWidth="1" />
       <rect x="22" y="35" width="13" height="2.4" rx="1.2" fill="#17121c" />
-    </svg>
+    </>
+  );
+}
+
+/**
+ * The small TV in 3D: the same front on a box with a top, a right side and a
+ * shadow on the floor, seen by the big Mac's camera (src/stylesheets/games.scss).
+ * Spans only, since it sits inside a link or a button.
+ */
+function MiniMac() {
+  return (
+    <span className="mini-mac relief-3d" aria-hidden="true">
+      <span className="mini-mac__box">
+        <span className="mini-mac__shadow" />
+        <span className="mini-mac__top" />
+        <span className="mini-mac__side" />
+        <svg className="mini-mac__front" viewBox="1 1 40 40" width="40" height="40" focusable="false">
+          <MiniTvFace />
+        </svg>
+      </span>
+    </span>
   );
 }
