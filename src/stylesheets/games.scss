@@ -1,4 +1,5 @@
 @use "./variables" as *;
+@use "./relief" as *;
 
 .catalogue {
   display: flex;
@@ -17,7 +18,7 @@
   border-radius: 16px;
   background: var(--color-card);
   border: 2.5px solid var(--color-line);
-  box-shadow: 4px 4px 0 var(--color-shadow);
+  @include hard-shadow(4px, 4px, var(--color-shadow));
   cursor: text;
   transition:
     transform 0.12s ease,
@@ -28,7 +29,7 @@
      phones every time it was touched. */
   &:focus-within {
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--color-shadow);
+    @include hard-shadow(6px, 6px, var(--color-shadow));
   }
 
   input {
@@ -90,7 +91,7 @@
   background: var(--color-card);
   color: var(--color-text);
   border: 2px solid var(--color-line);
-  box-shadow: 3px 3px 0 var(--color-shadow);
+  @include hard-shadow(3px, 3px, var(--color-shadow));
   font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
@@ -102,7 +103,7 @@
   @media (hover: hover) {
     &:hover {
       transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0 var(--color-shadow);
+      @include hard-shadow(4px, 4px, var(--color-shadow));
     }
   }
 
@@ -110,7 +111,7 @@
     background: var(--color-text);
     color: var(--color-page);
     transform: translate(3px, 3px);
-    box-shadow: 0 0 0 var(--color-shadow);
+    @include hard-shadow(0px, 0px, var(--color-shadow));
   }
 
   &.is-off {
@@ -262,7 +263,7 @@
   background: var(--color-card);
   color: var(--color-text);
   border: 2.5px solid var(--color-line);
-  box-shadow: 6px 6px 0 var(--color-shadow);
+  @include hard-shadow(6px, 6px, var(--color-shadow));
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease;
@@ -270,13 +271,13 @@
   @media (hover: hover) {
     &:hover {
       transform: translate(-3px, -3px);
-      box-shadow: 9px 9px 0 var(--color-shadow);
+      @include hard-shadow(9px, 9px, var(--color-shadow));
     }
   }
 
   &:active {
     transform: translate(4px, 4px);
-    box-shadow: 2px 2px 0 var(--color-shadow);
+    @include hard-shadow(2px, 2px, var(--color-shadow));
   }
 
   @media (hover: hover) {
@@ -428,6 +429,17 @@
   }
 }
 
+/* In 3D, the card under the mouse tilts toward it (src/useCardTilt.ts sets --rx, --ry and its slab inline). A 2D
+   transform on the card itself, not preserve-3d: its text stays one flat, crisp plane. */
+@media (hover: hover) {
+  :root[data-relief="3d"] .game.is-tilting {
+    transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate(-3px, -3px);
+    transition:
+      transform 0.18s ease-out,
+      box-shadow 0.18s ease-out;
+  }
+}
+
 /* ------------------------------------------------------------ the « Coup de cœur »
 
    A pink shadow, and a small TV with heart eyes beside the title. With a note,
@@ -435,16 +447,16 @@
    title link stretches over all of it, since a button can't sit in a link. */
 
 .game.is-featured {
-  box-shadow: 6px 6px 0 $pink;
+  @include hard-shadow(6px, 6px, $pink);
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: 9px 9px 0 $pink;
+      @include hard-shadow(9px, 9px, $pink);
     }
   }
 
   &:active {
-    box-shadow: 2px 2px 0 $pink;
+    @include hard-shadow(2px, 2px, $pink);
   }
 }
 
@@ -460,7 +472,7 @@
   // Pressing the TV isn't pressing the card.
   &:has(.game__tv-btn:active) {
     transform: none;
-    box-shadow: 6px 6px 0 $pink;
+    @include hard-shadow(6px, 6px, $pink);
   }
 
   // Above the cards that follow while it speaks.
@@ -536,6 +548,96 @@
   }
 }
 
+/* In 3D, the small TV is a little Mac: the same front on a box 26 px deep, with a top, a right side and its shadow
+   on the floor, seen like the big one (from up and to the right, turned 16°). With the card hovered, it turns to show its side.
+   The box is preserve-3d: nothing on it may flatten it (filter, opacity, overflow, clip-path); the faces are leaves. */
+.mini-mac {
+  position: relative;
+  width: 46px;
+  height: 44px;
+  perspective: 240px;
+  perspective-origin: 160% -70%;
+
+  &__box {
+    position: absolute;
+    left: 1px;
+    top: 3px;
+    width: 40px;
+    height: 40px;
+    transform-style: preserve-3d;
+    transform: rotateY(-16deg);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &__front,
+  &__side,
+  &__top,
+  &__shadow {
+    position: absolute;
+    display: block;
+  }
+
+  &__front {
+    left: 0;
+    top: 0;
+    overflow: visible;
+    backface-visibility: hidden;
+  }
+
+  &__side,
+  &__top {
+    border: 2px solid $ink;
+    backface-visibility: hidden;
+  }
+
+  &__side {
+    left: 39px;
+    top: 0;
+    width: 27px;
+    height: 40px;
+    border-radius: 0 3px 3px 0;
+    background: #f2d9a6;
+    transform-origin: 0 50%;
+    transform: rotateY(90deg);
+  }
+
+  &__top {
+    left: 0;
+    top: -26px;
+    width: 40px;
+    height: 27px;
+    border-radius: 3px 3px 0 0;
+    background: $cream;
+    transform-origin: 50% 100%;
+    transform: rotateX(90deg);
+  }
+
+  &__shadow {
+    left: 0;
+    top: 40px;
+    width: 40px;
+    height: 26px;
+    border-radius: 3px;
+    background: $ink;
+    transform-origin: 50% 0;
+    transform: translate3d(4px, 0, 4px) rotateX(-90deg);
+  }
+}
+
+:root[data-theme="dark"] .mini-mac__shadow {
+  background: $pink;
+}
+
+@media (hover: hover) {
+  :root[data-relief="3d"] .game__tv-btn:hover {
+    transform: scale(1.08);
+  }
+
+  .game:hover .mini-mac__box {
+    transform: rotateY(-42deg) rotateX(-6deg);
+  }
+}
+
 .game__tv-btn {
   display: block;
   padding: 2px;
@@ -565,7 +667,7 @@
   color: $ink;
   border: 2.5px solid $ink;
   border-radius: 16px;
-  box-shadow: 4px 4px 0 var(--color-shadow);
+  @include hard-shadow(4px, 4px, var(--color-shadow));
   font-size: 15.5px;
   font-weight: 600;
   line-height: 1.4;
@@ -693,6 +795,151 @@
 
   30% {
     opacity: 1;
+  }
+}
+
+/* In 3D, the crying screen is the front of a little Mac (155 x 152 x 120 deep, the big one's proportions), and two
+   pawns slump beside it, eyes on their feet. In 2D the wrappers are plain blocks: only the screen shows. The box is
+   preserve-3d (nothing that flattens it, see mac.scss); the screen, with its overflow, is a leaf inside its front. */
+:root[data-relief="3d"] {
+  .empty-tv {
+    position: relative;
+    width: 157px;
+    height: 152px;
+    margin: 64px auto 24px;
+    left: 30px;
+    perspective: 800px;
+    perspective-origin: 160% -180%;
+  }
+
+  .empty-tv__box {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateY(-16deg);
+  }
+
+  .empty-tv__front {
+    position: absolute;
+    inset: 0;
+    background: $cyan;
+    border: 3px solid $ink;
+    border-radius: 12px;
+    backface-visibility: hidden;
+
+    /* the chin: a seam, the rainbow dot and the slot, like the big Mac's */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 120px;
+      border-top: 3px solid $ink;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 131px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, $yellow 0 50%, $pink 50%);
+      box-shadow: 0 0 0 2px $ink;
+    }
+  }
+
+  .empty-tv__front .mini {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    margin: 0;
+    border-color: $ink;
+  }
+
+  .empty-tv__slot {
+    position: absolute;
+    left: 74px;
+    top: 132px;
+    width: 58px;
+    height: 6px;
+    border-radius: 3px;
+    background: $ink;
+  }
+
+  .empty-tv__side,
+  .empty-tv__top,
+  .empty-tv__shadow {
+    position: absolute;
+  }
+
+  .empty-tv__side,
+  .empty-tv__top {
+    border: 3px solid $ink;
+    backface-visibility: hidden;
+  }
+
+  .empty-tv__side {
+    left: 154px;
+    top: 0;
+    width: 123px;
+    height: 152px;
+    border-radius: 0 12px 12px 0;
+    background: #f2d9a6;
+    transform-origin: 0 50%;
+    transform: rotateY(90deg);
+  }
+
+  .empty-tv__top {
+    left: 0;
+    top: -120px;
+    width: 157px;
+    height: 123px;
+    border-radius: 12px 12px 0 0;
+    background: $cream;
+    transform-origin: 50% 100%;
+    transform: rotateX(90deg);
+  }
+
+  .empty-tv__shadow {
+    left: 0;
+    top: 152px;
+    width: 157px;
+    height: 120px;
+    border-radius: 12px;
+    background: var(--color-shadow);
+    transform-origin: 50% 0;
+    transform: translate3d(14px, 0, 12px) rotateX(-90deg);
+  }
+
+  /* slumped like the banner's pawns when nothing matches (.pm-sad in mac.scss) */
+  .empty-pawn {
+    position: absolute;
+    bottom: -4px;
+    width: 34px;
+    height: 49px;
+    overflow: visible;
+    transform: scale(1.03, 0.92);
+    transform-origin: 50% 100%;
+
+    &.p1 {
+      left: -46px;
+    }
+
+    &.p2 {
+      left: -86px;
+      bottom: 4px;
+      width: 30px;
+      height: 43px;
+    }
+  }
+
+  .empty-pawn__eyes {
+    fill: $ink;
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    transform: translate(1.5px, 3px) scaleY(0.75);
   }
 }
 
@@ -827,5 +1074,9 @@
   .mini-tv__eyes path,
   .game__note {
     animation: none;
+  }
+
+  .mini-mac__box {
+    transition: none;
   }
 }

@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { FaMagnifyingGlass, FaSliders, FaXmark } from "react-icons/fa6";
 import { activeFilterCount, type CatalogueView, type Filters, type GenreChoice } from "../catalogue";
 import { GENRES, gameFavicon, gameLink } from "../games";
 import { useTranslation } from "../i18n";
 import { cardTags } from "../ui";
+import { useCardTilt } from "../useCardTilt";
+import { PAWN_PATH } from "../tv";
 import { Game } from "./game";
 import "../stylesheets/games.scss";
 
@@ -46,6 +48,7 @@ export function Games({
 }) {
   const { t, language, gameDescription, featuredNote } = useTranslation();
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const grid = useCardTilt<HTMLDivElement>();
   const { base, list, freshCount, hasQuery } = view;
   const filterCount = activeFilterCount(filters);
 
@@ -167,7 +170,7 @@ export function Games({
         </button>
       </div>
 
-      <div className="grid">
+      <div className="grid" ref={grid}>
         {list.map((game) => (
           <Game
             key={game.id}
@@ -198,11 +201,32 @@ export function Games({
 
       {list.length === 0 && (
         <div className="empty">
-          <div className="mini" aria-hidden="true">
-            <span className="mini-eye l" />
-            <span className="mini-eye r" />
-            <span className="mini-tear" />
-            <span className="glare" />
+          {/* In 2D only the screen shows, up close; in 3D it is the front of a little Mac, two pawns slumped beside it. */}
+          <div className="empty-tv" aria-hidden="true">
+            <div className="empty-tv__box">
+              <i className="empty-tv__shadow relief-3d" />
+              <i className="empty-tv__top relief-3d" />
+              <i className="empty-tv__side relief-3d" />
+              <div className="empty-tv__front">
+                <div className="mini">
+                  <span className="mini-eye l" />
+                  <span className="mini-eye r" />
+                  <span className="mini-tear" />
+                  <span className="glare" />
+                </div>
+                <i className="empty-tv__slot relief-3d" />
+              </div>
+            </div>
+            {["#ffe14d", "#ff9fd4"].map((color, i) => (
+              <svg key={color} className={`empty-pawn p${i + 1} relief-3d`} viewBox="0 0 46 66" style={{ "--pc": color } as CSSProperties}>
+                <path className="m3-pbody" d={PAWN_PATH} />
+                <rect className="m3-pbase" x="2.5" y="55" width="41" height="9" rx="3.5" />
+                <g className="empty-pawn__eyes">
+                  <rect x="17" y="10" width="3.6" height="8.5" rx="1" />
+                  <rect x="25.4" y="10" width="3.6" height="8.5" rx="1" />
+                </g>
+              </svg>
+            ))}
           </div>
           <p className="empty__title">{hasQuery ? t.catalogue.emptyTitle(query.trim()) : t.catalogue.emptyFilters}</p>
           <p className="empty__hint">{t.catalogue.emptyHint}</p>

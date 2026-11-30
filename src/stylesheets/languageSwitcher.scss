@@ -1,4 +1,5 @@
 @use "./variables" as *;
+@use "./relief" as *;
 
 .language-switcher {
   position: relative;
@@ -34,7 +35,7 @@
     background-color: var(--color-card);
     color: var(--color-text);
     border: 2px solid var(--color-line);
-    box-shadow: 4px 4px 0 var(--color-shadow);
+    @include hard-shadow(4px, 4px, var(--color-shadow));
 
     transform-origin: top right;
     transform: scale(0.9) translateY(-0.4rem);

@@ -1,11 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useRelief } from "../relief";
-import { pawnClasses, type Mood } from "../tv";
+import { PAWN_PATH, pawnClasses, type Mood } from "../tv";
 import "../stylesheets/tv.scss";
 import "../stylesheets/mac.scss";
-
-const PAWN_PATH =
-  "M23 3.5a11.5 11.5 0 0 1 7.6 20.1c3.4.9 5.6 2.4 5.6 4 0 1.5-1.7 2.6-4.2 3.3 1.8 7.5 5.4 14 9.5 19.1v5.8H4.5V50c4.1-5.1 7.7-11.6 9.5-19.1-2.5-.7-4.2-1.8-4.2-3.3 0-1.6 2.2-3.1 5.6-4A11.5 11.5 0 0 1 23 3.5z";
 
 type Vars = CSSProperties & Record<`--${string}`, number>;
 

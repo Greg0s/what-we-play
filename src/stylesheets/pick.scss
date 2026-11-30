@@ -1,4 +1,5 @@
 @use "./variables" as *;
+@use "./relief" as *;
 
 /* ------------------------------------------------------------ shared */
 
@@ -106,7 +107,7 @@
   color: var(--color-text);
   border: 3px solid var(--color-line);
   border-radius: 22px;
-  box-shadow: 8px 8px 0 var(--color-shadow);
+  @include hard-shadow(8px, 8px, var(--color-shadow));
 
   .drawer-wrap.is-opening & {
     animation: drawer-reveal 0.28s ease-out backwards;
@@ -243,7 +244,7 @@
   background: $yellow;
   color: $ink;
   border: 2.5px solid $ink;
-  box-shadow: 3px 3px 0 var(--color-shadow);
+  @include hard-shadow(3px, 3px, var(--color-shadow));
   transform: rotate(8deg);
   transition:
     transform 0.12s ease,
@@ -257,13 +258,13 @@
   @media (hover: hover) {
     &:hover {
       transform: rotate(0deg) translate(-1px, -1px);
-      box-shadow: 4px 4px 0 var(--color-shadow);
+      @include hard-shadow(4px, 4px, var(--color-shadow));
     }
   }
 
   &:active {
     transform: rotate(0deg) translate(3px, 3px);
-    box-shadow: 0 0 0 var(--color-shadow);
+    @include hard-shadow(0px, 0px, var(--color-shadow));
   }
 }
 
@@ -339,7 +340,7 @@
   background: var(--color-card);
   color: var(--color-text);
   border: 2px solid var(--color-line);
-  box-shadow: 3px 3px 0 var(--color-shadow);
+  @include hard-shadow(3px, 3px, var(--color-shadow));
   font-stretch: 125%;
   font-size: 14px;
   font-weight: 800;
@@ -351,7 +352,7 @@
 
   &:active {
     transform: translate(3px, 3px);
-    box-shadow: 0 0 0 var(--color-shadow);
+    @include hard-shadow(0px, 0px, var(--color-shadow));
   }
 }
 
@@ -403,7 +404,7 @@
   color: $ink;
   border: 2.5px solid $ink;
   border-radius: 14px;
-  box-shadow: 4px 4px 0 var(--color-shadow);
+  @include hard-shadow(4px, 4px, var(--color-shadow));
   font-stretch: 125%;
   font-weight: 800;
   font-size: 17px;
@@ -702,6 +703,7 @@
 }
 
 .reroll {
+  --key-wall: #d42d8e;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -711,7 +713,7 @@
   background: $pink;
   color: $ink;
   border: 2.5px solid $ink;
-  box-shadow: 0 5px 0 $ink;
+  @include key-depth(5px, $ink);
   font-stretch: 125%;
   font-size: 17px;
   font-weight: 800;
@@ -726,7 +728,7 @@
 
   &:active {
     transform: translateY(5px);
-    box-shadow: 0 0 0 $ink;
+    @include key-depth(0px, $ink);
   }
 
   &.is-wait {

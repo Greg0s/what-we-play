@@ -1,4 +1,5 @@
 @use "./variables" as *;
+@use "./relief" as *;
 
 /*
  * The banner. On wide screens a fixed 1234 × 492 stage (540 with the 10+
@@ -11,7 +12,7 @@
   margin-top: 24px;
   border: 3px solid var(--color-line);
   border-radius: 28px;
-  box-shadow: 8px 8px 0 var(--color-shadow);
+  @include hard-shadow(8px, 8px, var(--color-shadow));
   background: var(--color-studio);
 }
 
@@ -42,7 +43,7 @@
   color: $ink;
   border: 3px solid var(--color-line);
   border-radius: 26px;
-  box-shadow: 6px 6px 0 var(--color-shadow);
+  @include hard-shadow(6px, 6px, var(--color-shadow));
   transform-origin: 100% 60%;
 
   &.bp-a {
@@ -142,7 +143,7 @@
   color: $ink;
   border: 2.5px solid $ink;
   border-radius: 16px;
-  box-shadow: 4px 4px 0 var(--color-shadow);
+  @include hard-shadow(4px, 4px, var(--color-shadow));
   font-stretch: 125%;
   font-weight: 800;
   font-size: 19px;
@@ -233,7 +234,7 @@
   color: $ink;
   border: 2.5px solid $ink;
   border-radius: 14px;
-  box-shadow: 3px 3px 0 var(--color-shadow);
+  @include hard-shadow(3px, 3px, var(--color-shadow));
   font-stretch: 125%;
   font-weight: 800;
   font-size: 15px;
@@ -269,7 +270,7 @@
   background: $yellow;
   color: $ink;
   border: 3px solid $ink;
-  box-shadow: 4px 4px 0 var(--color-shadow);
+  @include hard-shadow(4px, 4px, var(--color-shadow));
   transform: rotate(10deg);
   text-align: center;
   font-stretch: 125%;
@@ -294,7 +295,7 @@
   color: $ink;
   border: 3px solid var(--color-line);
   border-radius: 20px;
-  box-shadow: 0 8px 0 var(--color-shadow);
+  @include hard-shadow(0px, 8px, var(--color-shadow));
 }
 
 .tape {
@@ -325,7 +326,7 @@
   background: #ffffff;
   color: $ink;
   border: 2.5px solid $ink;
-  box-shadow: 0 5px 0 $ink;
+  @include key-depth(5px, $ink);
   transition:
     transform 0.1s ease,
     box-shadow 0.1s ease,
@@ -334,7 +335,7 @@
   @media (hover: hover) {
     &:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 0 $ink;
+      @include key-depth(6px, $ink);
     }
   }
 
@@ -342,7 +343,7 @@
   &.is-on {
     background: $pink;
     transform: translateY(5px);
-    box-shadow: 0 0 0 $ink;
+    @include key-depth(0px, $ink);
   }
 }
 
@@ -363,10 +364,11 @@
 
 /* The Enter key: « Pick for us ». */
 .ret {
+  --key-wall: #d42d8e;
   background: $pink;
   color: $ink;
   border: 2.5px solid $ink;
-  box-shadow: 0 5px 0 $ink;
+  @include key-depth(5px, $ink);
   transition:
     transform 0.1s ease,
     box-shadow 0.1s ease,
@@ -375,21 +377,21 @@
   @media (hover: hover) {
     &:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 0 $ink;
+      @include key-depth(6px, $ink);
     }
   }
 
   &:active,
   &.is-busy {
     transform: translateY(5px);
-    box-shadow: 0 0 0 $ink;
+    @include key-depth(0px, $ink);
   }
 
   &[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
-    box-shadow: 0 5px 0 $ink;
+    @include key-depth(5px, $ink);
   }
 }
 
@@ -465,6 +467,7 @@
 }
 
 .fab {
+  --key-wall: #d42d8e;
   pointer-events: auto;
   display: flex;
   align-items: center;
@@ -475,7 +478,7 @@
   background: $pink;
   color: $ink;
   border: 2.5px solid $ink;
-  box-shadow: 0 5px 0 $ink;
+  @include key-depth(5px, $ink);
   font-stretch: 125%;
   font-weight: 800;
   font-size: 17px;
@@ -490,14 +493,15 @@
 
   &:active {
     transform: translateY(5px);
-    box-shadow: 0 0 0 $ink;
+    @include key-depth(0px, $ink);
   }
 
   &[aria-disabled="true"] {
+    --key-wall: #e3a9c9;
     background: #ffc4e4;
     color: #6b6270;
     border-color: #8c8492;
-    box-shadow: 0 5px 0 #8c8492;
+    @include key-depth(5px, #8c8492);
     transform: none;
     cursor: default;
   }
@@ -641,7 +645,7 @@
   .studio {
     margin-top: 10px;
     border-radius: 22px;
-    box-shadow: 6px 6px 0 var(--color-shadow);
+    @include hard-shadow(6px, 6px, var(--color-shadow));
   }
 
   .stage,
@@ -661,7 +665,7 @@
     margin: 2px 0 17px;
     padding: 12px 12px 15px 14px;
     border-radius: 18px;
-    box-shadow: 4px 4px 0 var(--color-shadow);
+    @include hard-shadow(4px, 4px, var(--color-shadow));
   }
 
   .b-h1,
@@ -704,7 +708,7 @@
     margin: 0;
     padding: 15px 10px 14px;
     border-radius: 16px;
-    box-shadow: 0 6px 0 var(--color-shadow);
+    @include hard-shadow(0px, 6px, var(--color-shadow));
   }
 
   .tape {
@@ -724,11 +728,11 @@
   }
 
   .tab .key {
-    box-shadow: 0 3px 0 $ink;
+    @include key-depth(3px, $ink);
 
     &:active {
       transform: translateY(3px);
-      box-shadow: 0 0 0 $ink;
+      @include key-depth(0px, $ink);
     }
   }
 
