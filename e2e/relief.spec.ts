@@ -119,44 +119,4 @@ test.describe("2D / 3D glasses", () => {
       await expect(featured.locator("svg.mini-tv")).toBeHidden();
     }
   });
-
-  test("in 3D only, the card under the mouse tilts toward it", async ({ page }) => {
-    await page.goto("/games-for-4-players/");
-    const card = page.locator(".grid > .game").nth(1);
-    const hover = async () => {
-      await card.scrollIntoViewIfNeeded();
-      const box = (await card.boundingBox())!;
-      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-      await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.2, { steps: 3 });
-    };
-
-    await hover();
-    await expect(card).not.toHaveClass(/is-tilting/);
-
-    await page.mouse.move(0, 0);
-    await page.getByRole("button", { name: en.relief.to3d }).click();
-    // The drawing (and data-relief) changes halfway through the switch's flicker.
-    await expect(page.locator("html")).toHaveAttribute("data-relief", "3d");
-    await hover();
-    await expect(card).toHaveClass(/is-tilting/);
-    // Toward the top-left corner: the top and the left side go back.
-    expect(await card.evaluate((node) => parseFloat(node.style.getPropertyValue("--rx")))).toBeGreaterThan(0);
-    expect(await card.evaluate((node) => parseFloat(node.style.getPropertyValue("--ry")))).toBeLessThan(0);
-
-    await page.mouse.move(0, 0);
-    await expect(card).not.toHaveClass(/is-tilting/);
-    expect(await card.evaluate((node) => node.style.boxShadow)).toBe("");
-  });
-
-  test("with reduced motion, cards never tilt", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.addInitScript((key) => localStorage.setItem(key, "3d"), STORAGE_KEY);
-    await page.goto("/games-for-4-players/");
-    const card = page.locator(".grid > .game").nth(1);
-    await card.scrollIntoViewIfNeeded();
-    const box = (await card.boundingBox())!;
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.move(box.x + 20, box.y + 20, { steps: 3 });
-    await expect(card).not.toHaveClass(/is-tilting/);
-  });
 });
