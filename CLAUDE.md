@@ -408,7 +408,10 @@ every Monday for the week's « Coup de cœur » — no preview environment. A
 merged PR is not live until that run is green: check it. It can also be
 started by hand from the Actions tab. Bump `configure-pages`,
 `upload-pages-artifact` and `deploy-pages` together: mismatched majors upload
-fine and then fail to deploy. Work is always done on a feature branch with a Pull
+fine and then fail to deploy. The workflow builds and uploads in one job and
+deploys in a second (`needs: build`), which retries once after 30 s: in the
+same job, deploy-pages sometimes couldn't find the artifact uploaded a second
+before, and the run failed until re-run by hand. Work is always done on a feature branch with a Pull
 Request before merging. [.github/workflows/ci.yml](.github/workflows/ci.yml)
 runs lint, the full build (prerender + `check-seo`) and the Playwright suite
 on every PR, so a broken build or user-facing flow is caught before `main`.
