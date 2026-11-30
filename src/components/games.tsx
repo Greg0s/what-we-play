@@ -4,6 +4,7 @@ import { activeFilterCount, type CatalogueView, type Filters, type GenreChoice }
 import { GENRES, gameFavicon, gameLink } from "../games";
 import { useTranslation } from "../i18n";
 import { cardTags } from "../ui";
+import { useCardTilt } from "../useCardTilt";
 import { PAWN_PATH } from "../tv";
 import { Game } from "./game";
 import "../stylesheets/games.scss";
@@ -47,6 +48,7 @@ export function Games({
 }) {
   const { t, language, gameDescription, featuredNote } = useTranslation();
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const grid = useCardTilt<HTMLDivElement>();
   const { base, list, freshCount, hasQuery } = view;
   const filterCount = activeFilterCount(filters);
 
@@ -168,7 +170,7 @@ export function Games({
         </button>
       </div>
 
-      <div className="grid">
+      <div className="grid" ref={grid}>
         {list.map((game) => (
           <Game
             key={game.id}
