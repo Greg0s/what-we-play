@@ -82,3 +82,24 @@ jobs:
         id: retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+      # Tells Bing (and the other IndexNow engines: Yandex, Naver, Seznam…)
+      # that every page may have changed, rather than waiting for a crawl.
+      # ChatGPT's and Copilot's web answers draw on Bing's index. Google
+      # ignores IndexNow; it reads the sitemap. The key is public by design:
+      # the engines check it against public/<key>.txt on the site. Never fails
+      # the deploy: the site is live either way.
+      - name: Ping IndexNow
+        if: steps.deployment.outcome == 'success' || steps.retry.outcome == 'success'
+        continue-on-error: true
+        env:
+          HOST: whatweplay.mintymoon.app
+          KEY: 3d273a751f24f7ac6797481dafa37fb0
+        run: |
+          urls=$(curl -fsS --retry 3 --retry-delay 10 "https://$HOST/sitemap.xml" \
+            | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | jq -R . | jq -sc .)
+          jq -n --arg host "$HOST" --arg key "$KEY" --argjson urls "$urls" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: $urls}' \
+            | curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+                -H "Content-Type: application/json; charset=utf-8" --data-binary @- \
+                -w "IndexNow answered HTTP %{http_code}\n"

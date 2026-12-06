@@ -6,6 +6,7 @@ export { InstallPrompt } from "./installPrompt";
 export { LanguageSwitcher } from "./languageSwitcher";
 export { PickDrawer } from "./pickDrawer";
 export { PickScreen } from "./pickScreen";
+export { SiteFooter } from "./siteFooter";
 export { Studio } from "./studio";
 export { ThemeSwitcher } from "./themeSwitcher";
 export { Tv } from "./tv";

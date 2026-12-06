@@ -177,6 +177,13 @@ export const es: Translation = {
     close: "Cerrar el sorteo",
     back: "Volver a la lista",
   },
+  footer: {
+    about: (count: number) =>
+      `¿A qué jugamos? reúne ${count} juegos en línea elegidos a mano, para jugar con amigos, en familia o solo. Todos son gratis y se juegan en el navegador, sin instalar nada: indica cuántos sois y afina por género, por juegos para móvil o sin cuenta.`,
+    byPlayers: "Juegos por número de jugadores",
+    countLink: (players: number) =>
+      players === 1 ? "Juegos para jugar solo" : `Juegos para ${players} jugadores`,
+  },
   install: {
     title: "Siempre a mano",
     native: "Instala ¿A qué jugamos? y ábrelo de un toque, incluso sin conexión.",

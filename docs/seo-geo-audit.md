@@ -403,6 +403,51 @@ site, un titre réécrit en « … — À quoi on joue ? - mintymoon ».
 Effet visible seulement après un nouveau passage du robot ; l'inspection d'URL
 de la Search Console peut le demander.
 
+### Phase 7: prose, internal links and AI search (December 2026)
+
+Written in English, like everything on GitHub since November 2026.
+
+What was left after phase 6, read from the built `dist/`:
+
+- **No prose on any page.** The body was a banner, chips and cards: nothing
+  an answer engine could quote as « What we play? is… », and the FAQ of phase 3
+  had gone with a redesign.
+- **The 30 player-count pages were linked only by the keypad's digits.** The
+  anchor text of every internal link was « 1 », « 2 »… « 10+ ».
+- **`playMode: "MultiPlayer"` on games that start at one player**, which told
+  a model that Pédantix or OpenGuessr needs company. No `genre` on any game.
+- **The breadcrumb's second step was the full title**, count and site name
+  included.
+- **`llms.txt` was a flat list** with no genre and none of the cards' flags,
+  so « a free drawing game with no account » could not be answered from it.
+- **Nothing told Bing a page had changed.** ChatGPT's and Copilot's web
+  answers come from Bing's index, which waits for its own crawl.
+
+Done:
+
+- **A footer on every page** (`SiteFooter`): one paragraph on what the site
+  is, then « Games by number of players » with a link per page in words
+  (« Jeux à 4 joueurs »), routed in place like the keypad. Prerendered, so it
+  is in the static HTML.
+- **JSON-LD**: `genre` (localized) on each `VideoGame`, `playMode` with both
+  values for games that start alone and go higher, the breadcrumb's short name,
+  `primaryImageOfPage` on each `CollectionPage`.
+- **`llms.txt`** grouped by genre, each game with its range and flags, the
+  pages listed per language.
+- **`robots.txt`** names the search crawlers and on-demand fetchers of
+  OpenAI, Anthropic and Perplexity (`OAI-SearchBot`, `ChatGPT-User`,
+  `Claude-SearchBot`, `Claude-User`, `Perplexity-User`) next to the training
+  ones. `User-agent: *` already allowed them; this makes the choice explicit.
+- **IndexNow** after every successful deploy (the deploy workflow), with every
+  URL of the sitemap. Google ignores IndexNow and keeps reading the sitemap.
+- **`check-seo` fails a page that doesn't link to every other page of its
+  language**, so no page can become an orphan reachable only by the sitemap.
+
+Still to do by hand: in Bing Webmaster Tools, check under IndexNow that the
+submissions arrive (and import the site from Search Console if it isn't there
+yet). Not done, and worth its own change: pages per genre (« drawing games to
+play online with friends »), the next set of queries the site could answer.
+
 ## Méthode et limites
 
 Audit statique du dépôt à la révision `1a2665e` et du build de production généré

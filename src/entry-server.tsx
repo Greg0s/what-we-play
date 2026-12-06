@@ -3,8 +3,9 @@ import App from "./App";
 import { LanguageProvider } from "./i18n";
 import { ReliefProvider } from "./relief";
 import { ThemeProvider } from "./theme";
-import { DEFAULT_LANGUAGE, LANGUAGES, OG_LOCALES, STORAGE_KEY } from "./i18n/config";
-import { games, gamesForPlayerCount } from "./games";
+import { DEFAULT_LANGUAGE, LANGUAGES, OG_LOCALES, STORAGE_KEY, type Language } from "./i18n/config";
+import { GENRES, games, gamesForPlayerCount } from "./games";
+import { cardTags } from "./ui";
 import { en } from "./i18n/locales/en";
 import { pageMeta, previewImage } from "./pageMeta";
 import { allRoutes, alternates, buildPath, buildUrl, type Route } from "./routes";
@@ -149,36 +150,56 @@ export function renderAllPages(options: RenderOptions = {}): RenderedPage[] {
 /**
  * A Markdown index of the site, served at /llms.txt. An emerging convention for
  * handing a language model the shape of a site without making it parse the HTML.
+ *
+ * Games are grouped by genre, each with its player range and what the cards
+ * flag (with strangers, screen share, account needed, not on mobile): the
+ * facts an answer engine needs for « a free drawing game for 6 with no
+ * account », written once here rather than inferred from the markup.
  */
 export function buildLlmsTxt(): string {
-  const rows = games
-    .map((game) => {
-      const range =
-        game.maxPlayers === -1
-          ? `${game.minPlayers}+ players`
-          : game.minPlayers === game.maxPlayers
-            ? en.content.playerRange(game.minPlayers, game.maxPlayers)
-            : `${game.minPlayers}-${game.maxPlayers} players`;
-      const description = en.gameDescriptions[game.id as keyof typeof en.gameDescriptions];
-      return `- [${game.name}](${game.link}): ${range}. ${description}`;
-    })
-    .join("\n");
+  const sections = GENRES.map((genre) => {
+    const rows = games
+      .filter((game) => game.genre === genre)
+      .map((game) => {
+        const range = en.content.playerRange(game.minPlayers, game.maxPlayers);
+        const description = en.gameDescriptions[game.id as keyof typeof en.gameDescriptions].replace(
+          /\.?$/,
+          "."
+        );
+        const tags = cardTags(game, en).map((tag) => tag.label);
+        const flags = tags.length ? ` ${tags.join(", ")}.` : "";
+        return `- [${game.name}](${game.link}): ${range}. ${description}${flags}`;
+      });
+    return rows.length ? `### ${en.genres[genre].band}\n\n${rows.join("\n")}` : "";
+  }).filter(Boolean);
 
-  const pages = allRoutes()
-    .map((route) => `- [${pageMeta(route).title}](${buildUrl(route)})`)
-    .join("\n");
+  const pages = (language: Language) =>
+    allRoutes()
+      .filter((route) => route.language === language)
+      .map((route) => `- [${pageMeta(route).title}](${buildUrl(route)})`)
+      .join("\n");
 
   return `# What we play?
 
-> A directory of ${games.length} browser games, filterable by how many people are playing. Every game is free and runs in a web browser, with nothing to install. Available in English, French and Spanish.
+> A directory of ${games.length} hand-picked browser games, filterable by how many people are playing. Every game is free and runs in a web browser, with nothing to install. Available in English, French and Spanish.
+
+Each page lists the games that fit a player count, from 1 to 10. On the site, the list can be narrowed further: by genre, games you can play with strangers online, games played over a screen share, games that work on a phone, and games that need no account.
 
 ## Games
 
-${rows}
+${sections.join("\n\n")}
 
 ## Pages
 
-${pages}
+${pages("en")}
+
+### Français
+
+${pages("fr")}
+
+### Español
+
+${pages("es")}
 `;
 }
 

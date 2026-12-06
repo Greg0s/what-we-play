@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
-import { gamesForPlayerCount } from "../src/games";
+import { games, gamesForPlayerCount } from "../src/games";
 import { PLAYER_COUNT_PAGES, buildPath } from "../src/routes";
 import { en } from "../src/i18n/locales/en";
+import { fr } from "../src/i18n/locales/fr";
 
 test.describe("Player count keypad", () => {
   test("each key is a real link to its page, and a click switches in place", async ({ page }) => {
@@ -92,5 +93,33 @@ test.describe("Player count keypad", () => {
         expect(tile.right, `tile right at ${players} players`).toBeLessThanOrEqual(screen!.x + screen!.width + 0.5);
       }
     }
+  });
+});
+
+test.describe("Footer", () => {
+  test("links every player-count page in words, and switches in place", async ({ page }) => {
+    await page.goto("/fr/jeux-a-4-joueurs/");
+    await page.evaluate(() => ((window as Window & { stayed?: boolean }).stayed = true));
+
+    const footer = page.locator(".site-footer");
+    await expect(footer.locator("p")).toHaveText(fr.footer.about(games.length));
+
+    const nav = footer.getByRole("navigation", { name: fr.footer.byPlayers });
+    const links = nav.getByRole("link");
+    await expect(links).toHaveCount(PLAYER_COUNT_PAGES.length);
+    for (const [index, count] of PLAYER_COUNT_PAGES.entries()) {
+      await expect(links.nth(index)).toHaveText(fr.footer.countLink(count));
+      await expect(links.nth(index)).toHaveAttribute(
+        "href",
+        buildPath({ language: "fr", players: count, isHome: false }),
+      );
+    }
+    await expect(nav.getByRole("link", { name: fr.footer.countLink(4) })).toHaveAttribute("aria-current", "page");
+
+    await nav.getByRole("link", { name: fr.footer.countLink(2) }).click();
+    await expect(page).toHaveURL(/\/fr\/jeux-a-2-joueurs\/$/);
+    await expect(page.locator(".grid .game")).toHaveCount(gamesForPlayerCount(2).length);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    expect(await page.evaluate(() => (window as Window & { stayed?: boolean }).stayed)).toBe(true);
   });
 });
