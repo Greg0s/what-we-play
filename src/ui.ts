@@ -1,7 +1,7 @@
 /** Small helpers the components share. Kept out of the component files so Fast Refresh keeps working. */
 import type { MouseEvent } from "react";
 import type { Game } from "./games";
-import type { Translation } from "./i18n";
+import type { Translation } from "./i18n/locales/en";
 
 export type CardTag = { label: string; warn: boolean };
 
@@ -22,7 +22,7 @@ export function labelSize(name: string): number {
 }
 
 /** False for a click that asks for a new tab or window: let the browser follow the link then. */
-export function isPlainClick(event: MouseEvent) {
+export function isPlainClick(event: MouseEvent): boolean {
   return !(event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
 }
 

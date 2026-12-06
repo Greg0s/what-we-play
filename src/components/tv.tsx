@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { useRelief } from "../relief";
+import { useRelief } from "../relief/useRelief";
 import { PAWN_PATH, pawnClasses, type Mood } from "../tv";
 import "../stylesheets/tv.scss";
 import "../stylesheets/mac.scss";

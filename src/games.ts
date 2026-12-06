@@ -56,17 +56,44 @@ export type Game = {
 
 export const games: Game[] = gamesData as Game[];
 
-// The JSON import types `genre` as any string, so a typo would slip past the
-// compiler. The prerender imports this module, so a bad genre fails the build.
-for (const game of games) {
-  if (!(GENRES as readonly string[]).includes(game.genre)) {
-    throw new Error(`Unknown genre "${game.genre}" for ${game.id} in src/games.json`);
-  }
-  // Same reasoning: a missing or malformed date would quietly never be « New ».
+/**
+ * Fails the build on a game `src/games.json` describes wrongly. The JSON
+ * import is only cast to `Game`, so the compiler can't catch a typo in a
+ * genre, a missing flag or an impossible player range; the prerender imports
+ * this module, so throwing here stops the build instead of shipping it.
+ */
+function validateGame(game: Game): void {
+  const fail = (problem: string): never => {
+    throw new Error(`${problem} for ${game.id} in src/games.json`);
+  };
+  if (!(GENRES as readonly string[]).includes(game.genre)) fail(`Unknown genre "${game.genre}"`);
+  // A missing or malformed date would quietly never be « New ».
   if (!/^\d{4}-\d{2}-\d{2}$/.test(game.added ?? "") || Number.isNaN(Date.parse(game.added))) {
-    throw new Error(`Missing or malformed "added" date for ${game.id} in src/games.json (expected YYYY-MM-DD)`);
+    fail(`Missing or malformed "added" date (expected YYYY-MM-DD)`);
+  }
+  if (!Number.isInteger(game.minPlayers) || game.minPlayers < 1) fail(`"minPlayers" must be a whole number from 1`);
+  if (!Number.isInteger(game.maxPlayers) || (game.maxPlayers !== -1 && game.maxPlayers < game.minPlayers)) {
+    fail(`"maxPlayers" must be -1 (no max) or a whole number from "minPlayers"`);
+  }
+  const flags = ["solo", "soloWithStrangers", "multiplayer", "screenShare", "mobileFriendly", "accountNeeded"] as const;
+  for (const flag of flags) {
+    if (typeof game[flag] !== "boolean") fail(`"${flag}" must be true or false`);
+  }
+  // Not `URL.canParse`: this also runs in the browser, and older Safaris lack it.
+  try {
+    new URL(game.link);
+  } catch {
+    fail(`"link" is not a valid URL`);
   }
 }
+
+for (const game of games) validateGame(game);
+
+const duplicateIds = games.map((game) => game.id).filter((id, index, ids) => ids.indexOf(id) !== index);
+if (duplicateIds.length > 0) {
+  throw new Error(`Duplicate game ids in src/games.json: ${duplicateIds.join(", ")}`);
+}
+
 // « Du moment »: one favourite at a time, so a forgotten flag can't make two.
 const featured = games.filter((game) => game.featured);
 if (featured.length > 1) {
@@ -97,11 +124,4 @@ export function matchesPlayerCount(game: Game, players: number): boolean {
 
 export function gamesForPlayerCount(players: number): Game[] {
   return games.filter((game) => matchesPlayerCount(game, players));
-}
-
-/** "4", "1–20" or "3+" — purely numeric, so it needs no translation. */
-export function playerRangeShort(min: number, max: number): string {
-  if (max === -1) return `${min}+`;
-  if (min === max) return `${min}`;
-  return `${min}–${max}`;
 }

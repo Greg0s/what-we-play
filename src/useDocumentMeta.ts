@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { pageMeta, previewImage } from "./pageMeta";
 import { buildUrl, type Route } from "./routes";
 
-function setContent(selector: string, content: string) {
+function setContent(selector: string, content: string): void {
   document.querySelector(selector)?.setAttribute("content", content);
 }
 
@@ -12,7 +12,7 @@ function setContent(selector: string, content: string) {
  * arrival; this is for what happens after, when the visitor changes the player
  * count or the language without a page load.
  */
-export function useDocumentMeta(route: Route) {
+export function useDocumentMeta(route: Route): void {
   useEffect(() => {
     const { title, description } = pageMeta(route);
     const url = buildUrl(route);

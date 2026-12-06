@@ -15,7 +15,7 @@ export type InstallPromptEvent = Event & {
 let held: InstallPromptEvent | null = null;
 const listeners = new Set<() => void>();
 
-export function captureInstallPrompt() {
+export function captureInstallPrompt(): void {
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     held = event as InstallPromptEvent;
@@ -23,17 +23,18 @@ export function captureInstallPrompt() {
   });
 }
 
-export function heldInstallPrompt() {
+export function heldInstallPrompt(): InstallPromptEvent | null {
   return held;
 }
 
 /** The event can only be prompted once: after that, wait for the next one. */
-export function releaseInstallPrompt() {
+export function releaseInstallPrompt(): void {
   held = null;
   listeners.forEach((listener) => listener());
 }
 
-export function onInstallPrompt(listener: () => void) {
+/** Calls `listener` whenever the held event changes; returns the unsubscribe. */
+export function onInstallPrompt(listener: () => void): () => void {
   listeners.add(listener);
   return () => {
     listeners.delete(listener);

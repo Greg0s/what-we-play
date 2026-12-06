@@ -1,5 +1,5 @@
-import { useTranslation } from "../i18n";
-import { useRelief } from "../relief";
+import { useTranslation } from "../i18n/useTranslation";
+import { useRelief } from "../relief/useRelief";
 import "../stylesheets/glasses.scss";
 
 /**

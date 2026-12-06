@@ -4,7 +4,14 @@ import { useCallback, useEffect, useRef } from "react";
  * Named timeouts that cancel each other: starting `name` again replaces the
  * pending one, and everything is cleared on unmount.
  */
-export function useTimers() {
+export type Timers = {
+  /** Runs `fn` after `ms`, replacing any pending timer of the same name. */
+  later: (name: string, ms: number, fn: () => void) => void;
+  /** Cancels the pending timer of that name, if any. */
+  stop: (name: string) => void;
+};
+
+export function useTimers(): Timers {
   const timers = useRef(new Map<string, number>());
 
   const stop = useCallback((name: string) => {

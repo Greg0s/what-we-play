@@ -4,5 +4,3 @@ import { fr } from "./fr";
 import { es } from "./es";
 
 export const translations: Record<Language, Translation> = { en, fr, es };
-
-export type { GameId, Translation } from "./en";

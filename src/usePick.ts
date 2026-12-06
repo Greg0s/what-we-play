@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import type { Game } from "./games";
-import type { Translation } from "./i18n/locales";
+import type { Translation } from "./i18n/locales/en";
 import { chooseSay, type Edge, type LineMemory, type Say } from "./pickLines";
 import { prefersReducedMotion } from "./relief/config";
 import { PAWN_HOP_MS, REEL_ORDER, type ReelPhase } from "./tv";
@@ -62,14 +62,47 @@ const INITIAL: State = {
   hopping: false,
 };
 
-const ab = (on: boolean, n: number, a: string, b: string) => (on ? (n % 2 ? a : b) : "");
+/** Class names that restart an animation: `a` and `b` alternate with each run. */
+const ab = (on: boolean, n: number, a: string, b: string): string => (on ? (n % 2 ? a : b) : "");
+
+export type PickClasses = {
+  ejectCls: string;
+  fadeCls: string;
+  drawerCls: string;
+  sayCls: string;
+  hop: string;
+  slot: string;
+  pawnHop: string;
+};
+
+export type PickOptions = {
+  /** The 2D TV is showing (the floppy's way back in takes longer than in 3D). */
+  flat: boolean;
+  t: Translation;
+  lines: LineMemory;
+};
+
+export type Pick = {
+  /** The game on the floppy, or null while the drawer is closed. */
+  pick: Game | null;
+  open: boolean;
+  phase: ReelPhase | null;
+  reelStop: number;
+  say: Say;
+  /** Draws (or, while the reels spin, lands the draw on the spot). */
+  start: () => void;
+  close: () => void;
+  /** The player count changed: whatever was picked no longer applies. */
+  reset: () => void;
+  classes: PickClasses;
+};
 
 /**
  * « Pick for us » on wide screens: the TV's eyes turn into slot machine reels,
  * stop on the game's genre, and a floppy with the game pops out of the slot
  * into the drawer under the banner. Again: the floppy goes back in first.
  */
-export function usePick(list: Game[], draw: () => Deal | null, options: { flat: boolean; t: Translation; lines: LineMemory }) {
+export function usePick(list: Game[], draw: () => Deal | null, options: PickOptions): Pick {
   const { later, stop } = useTimers();
   const [state, setState] = useState<State>(INITIAL);
   const latest = useRef(state);
@@ -193,7 +226,6 @@ export function usePick(list: Game[], draw: () => Deal | null, options: { flat: 
     phase: state.phase,
     reelStop: state.reelStop,
     say: state.say,
-    closing: state.closing,
     start,
     close,
     reset,
@@ -212,7 +244,5 @@ export function usePick(list: Game[], draw: () => Deal | null, options: { flat: 
       slot: ab(state.slotting, state.slot, "sl-a", "sl-b"),
       pawnHop: ab(state.hopping, state.hop, "hop-a", "hop-b"),
     },
-    /** Bumped on every eject, so the drawer can measure the flight before it starts. */
-    ejectCount: state.eject,
   };
 }

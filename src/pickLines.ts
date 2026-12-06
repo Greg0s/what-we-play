@@ -1,4 +1,4 @@
-import type { Translation } from "./i18n/locales";
+import type { Translation } from "./i18n/locales/en";
 
 /** Where a draw falls in the deck (see `useDeck`). */
 export type Edge =

@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { FaXmark } from "react-icons/fa6";
 import { TbArrowUpRight, TbDice5 } from "react-icons/tb";
 import { gameLink, type Game } from "../games";
-import { useTranslation } from "../i18n";
-import { useRelief } from "../relief";
+import { useTranslation } from "../i18n/useTranslation";
+import { useRelief } from "../relief/useRelief";
 import { labelSize } from "../ui";
 import { Floppy, Floppy3d } from "./floppy";
 import "../stylesheets/floppy.scss";

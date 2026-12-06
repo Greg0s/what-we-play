@@ -36,7 +36,7 @@ export function getStoredLanguage(): Language | null {
   }
 }
 
-export function storeLanguage(language: Language) {
+export function storeLanguage(language: Language): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, language);
   } catch {

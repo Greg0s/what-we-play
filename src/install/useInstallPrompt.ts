@@ -16,6 +16,15 @@ import { heldInstallPrompt, onInstallPrompt, releaseInstallPrompt } from "./nati
 export type InstallOffer = "native" | "ios";
 
 
+export type InstallPromptState = {
+  /** What to show, or null for nothing. */
+  offer: InstallOffer | null;
+  /** « Install »: opens the browser's own dialog (native only). */
+  accept: () => Promise<void>;
+  /** « Not now »: hides it and starts the cooldown. */
+  later: () => void;
+};
+
 /** A game opened, from a card or a draw: the same attribute Umami counts. */
 const PLAY_SELECTOR = '[data-umami-event="Play game"]';
 
@@ -29,7 +38,7 @@ const PLAY_SELECTOR = '[data-umami-event="Play game"]';
  * they return to the tab from it). Never inside the installed app, never over
  * a dialog, never twice in a visit, and « Not now » holds for a month.
  */
-export function useInstallPrompt() {
+export function useInstallPrompt(): InstallPromptState {
   const [offer, setOffer] = useState<InstallOffer | null>(null);
   // Once shown or answered, this visit is done.
   const settled = useRef(false);

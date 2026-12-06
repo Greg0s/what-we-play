@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { DEFAULT_LANGUAGE, storeLanguage, type Language } from "./config";
 import { LanguageContext, type LanguageContextValue } from "./context";
-import { translations, type GameId } from "./locales";
+import { translations } from "./locales";
+import type { GameId } from "./locales/en";
 import { en } from "./locales/en";
 
 type LanguageProviderProps = {

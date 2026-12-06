@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "re
 import { FaCheck } from "react-icons/fa6";
 import { TbChevronDown, TbWorld } from "react-icons/tb";
 import "../stylesheets/languageSwitcher.scss";
-import { LANGUAGES, LANGUAGE_NAMES, useTranslation, type Language } from "../i18n";
+import { LANGUAGES, LANGUAGE_NAMES, type Language } from "../i18n/config";
+import { useTranslation } from "../i18n/useTranslation";
 
 /** Matches the CSS transition duration, so the menu unmounts only once it has closed. */
 const CLOSE_ANIMATION_MS = 180;

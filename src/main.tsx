@@ -1,11 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
-import { LanguageProvider } from "./i18n";
-import { captureInstallPrompt } from "./install";
+import { LanguageProvider } from "./i18n/LanguageProvider";
+import { captureInstallPrompt } from "./install/nativePrompt";
 import { parseRoute } from "./routes";
-import { ReliefProvider } from "./relief";
-import { ThemeProvider } from "./theme";
+import { ReliefProvider } from "./relief/ReliefProvider";
+import { ThemeProvider } from "./theme/ThemeProvider";
 
 // Chromium can say the app is installable before React is up: hold that now.
 captureInstallPrompt();

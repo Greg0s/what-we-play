@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, type MouseEvent, type ReactNode, type R
 import type { PadKey } from "../ui";
 import { FaMinus, FaPlus } from "react-icons/fa6";
 import { TbCornerDownLeft, TbDice5 } from "react-icons/tb";
-import { useTranslation } from "../i18n";
+import { useTranslation } from "../i18n/useTranslation";
 import { useIsomorphicLayoutEffect } from "../i18n/useIsomorphicLayoutEffect";
 import "../stylesheets/studio.scss";
 
