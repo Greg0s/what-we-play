@@ -20,7 +20,7 @@ Structure:
 - `src/games.ts` — typed access to that data (the `Game` type, `GENRES`, the player-count filter, `gameLink`, `gameFavicon`, `playerRangeShort`). Both the app and the prerender go through it, so they can never disagree on what belongs on a page.
 - `src/catalogue.ts` — what the list shows: player count, search, genre and the options (with strangers, screen share — which widens to the whole catalogue —, mobile, no account, and « New », offered only while the list has new games), with the « Coup de cœur » first unless « New » is on. `src/fresh.ts` + `src/useLastVisit.ts` — which games are « New » (see New games below). `src/featured.ts` — the week's « Coup de cœur » (see below). `src/tv.ts` — the TV's screen (one pair of eyes per player, moods, reels) in TV units, and the 3D pawns. `src/ui.ts` — small helpers the components share. `src/useDeck.ts` + `src/pickLines.ts` — the draw's deck and what the TV says with it (see The draw).
 - `src/i18n/` — internationalization (see below). `src/theme/` — light/dark mode (see Theming below). `src/relief/` — the 2D/3D TV (see below). `src/install/` — when to invite the visitor to install the app (see Installable app below).
-- `src/components/` — `Studio` (the banner: the bubble with the H1, the TV, the cord, the sticker and the keypad, whose keys are real links to each player-count page and whose Enter key draws a game), `Tv` + `TvScreen` (the mascot, flat and 3D), `PickDrawer` (the draw on wide screens), `PickScreen` (the draw on phones), `Floppy`, `Games` (search, genres, options, cards), `Game` (card, and the « Coup de cœur »'s small TV and note), `GlassesSwitch`, `LanguageSwitcher`, `ThemeSwitcher`, `HowItWorks` (header modal, portalled to `<body>` so its backdrop also covers the floating « Pick for us » button), `InstallPrompt` (the invitation to install the app).
+- `src/components/` — `Studio` (the banner: the bubble with the H1, the TV, the cord, the sticker and the keypad, whose keys are real links to each player-count page and whose Enter key draws a game), `Tv` + `TvScreen` (the mascot, flat and 3D), `PickDrawer` (the draw on wide screens), `PickScreen` (the draw on phones), `Floppy`, `Games` (search, genres, options, cards), `Game` (card, and the « Coup de cœur »'s small TV and note), `GlassesSwitch`, `LanguageSwitcher`, `ThemeSwitcher`, `HowItWorks` (header modal, portalled to `<body>` so its backdrop also covers the floating « Pick for us » button), `InstallPrompt` (the invitation to install the app), `SiteFooter` (under the list: a sentence on what the site is and a link, in words, to every player-count page of the language).
 - `src/App.tsx` — wires everything together: the route state (player count, landing or not) kept in step with the URL, the catalogue state, the TV's moods (`useTvMood`) and the draw (`usePick`).
 - `src/routes.ts` — the URL scheme (see URLs below). `src/pageMeta.ts` — per-page title/description. `src/structuredData.ts` — per-page JSON-LD.
 - `src/entry-server.tsx` + `scripts/prerender.js` — build-time render into `dist/<path>/index.html`, `sitemap.xml`, `llms.txt`, and `sw.js` from the `scripts/service-worker.js` template (see Installable app below). `scripts/check-seo.js` — audits the built `dist/` (see Rendering below).
@@ -49,7 +49,8 @@ every generative engine among them — would otherwise get an empty
 `<div id="root">`. `scripts/check-seo.js` re-reads the built `dist/` after
 prerendering and fails the build on a broken canonical, non-reciprocal
 `hreflang`, duplicate title, unparseable JSON-LD, an `og:image` that is not
-a file of `dist/`, or a page with no games —
+a file of `dist/`, a page with no games, or a page that doesn't link to
+every other page of its language (the keypad, the footer and the logo do) —
 deliberately by inspecting the output files rather than importing the code
 that wrote them. See [docs/seo-geo-audit.md](docs/seo-geo-audit.md).
 
@@ -75,7 +76,7 @@ twice, in Chromium and in WebKit (Safari's engine); CI installs both, and
 `--project=chromium` skips WebKit where it isn't installed. The exhaustive
 SEO audit across all 33 pages is still `scripts/check-seo.js`, which gates
 the build — the e2e suite only smoke-tests a few representative pages, plus
-the keypad, the options and genres, the « New » tags, option and TV announcement (a returning visitor is faked through `localStorage`), the « Coup de cœur » (its note tests skip while no game has one, and the no-note test skips once one does), the « Coup de cœur »'s and the empty state's 3D drawings, the manifest, icon and launch-screen sizes, the app opening offline (Chromium only), the draw (drawer and phone screen, no repeats), the
+the keypad, the footer's links, the options and genres, the « New » tags, option and TV announcement (a returning visitor is faked through `localStorage`), the « Coup de cœur » (its note tests skip while no game has one, and the no-note test skips once one does), the « Coup de cœur »'s and the empty state's 3D drawings, the manifest, icon and launch-screen sizes, the app opening offline (Chromium only), the draw (drawer and phone screen, no repeats), the
 3D glasses, the install invitation (who sees it and when, through a faked
 `beforeinstallprompt` and an iPhone user agent, on Playwright's clock), and four layout guards: the TV's call stays inside its screen at
 every player count, the H1 holds on two lines above the keypad in every
@@ -131,13 +132,21 @@ separated by a plain hyphen (« 21 jeux en ligne à jouer à 4 entre amis - À
 quoi on joue ? »). No em-dash in titles, descriptions or alts: it reads as
 machine-written in a results page. Their
 description ends with the names of the three games made most for that count
-(narrowest player range, `src/pageMeta.ts`), so no two read alike.
+(narrowest player range, `src/pageMeta.ts`), so no two read alike. Their
+`BreadcrumbList` names them as the footer's links do (`footer.countLink`, « Jeux à
+4 joueurs »). Each `VideoGame` carries its localized `genre` and a `playMode`
+of both `SinglePlayer` and `MultiPlayer` when it starts at one player and
+goes higher.
+
+`llms.txt` groups the catalogue by genre, each game with its range and the
+cards' flags (with strangers, screen share, account needed, not on mobile),
+then lists the pages of each language.
 
 Claims in the copy and markup (`isAccessibleForFree`, "nothing to install")
 mirror what the README says about the catalogue. If that stops being true
-of every game, `meta.countDescription` (every locale), the intro line in
-`buildLlmsTxt` (`src/entry-server.tsx`), and `isAccessibleForFree` all have
-to change together.
+of every game, `meta.countDescription` and `footer.about` (every locale), the
+intro line in `buildLlmsTxt` (`src/entry-server.tsx`), and
+`isAccessibleForFree` all have to change together.
 
 ## Performance
 
@@ -179,7 +188,7 @@ reloaded the page. Those are tracked from their click handler with `track`
 regression. Events: `Play game` (`game`, `from`: list or pick),
 `Pick` and `Reroll` (`players`), `Player count` (`players`), `Genre` and
 `Option` (`to`: on or off), `See new games` (`players`), `Read note` (`game`; every click of the « Coup de cœur »'s TV), `Reset filters`, `Language`, `Theme`, `3D glasses`
-(`to`), `How it works`, `Portfolio`, `Install prompt` (`step`: shown, accept, later, accepted, declined; `platform`: native or ios) and `App installed`. The install ones that no click carries (shown, the browser dialog's answer, the install itself) go through `track` (`src/analytics.ts`, guarded since the script may not be there) from `src/install/useInstallPrompt.ts`, and `Player count` from the keypad's click handler in `App.tsx`. Keep event names in English and stable:
+(`to`), `How it works`, `Portfolio`, `Install prompt` (`step`: shown, accept, later, accepted, declined; `platform`: native or ios) and `App installed`. The install ones that no click carries (shown, the browser dialog's answer, the install itself) go through `track` (`src/analytics.ts`, guarded since the script may not be there) from `src/install/useInstallPrompt.ts`, and `Player count` from the keypad's and the footer's click handlers in `App.tsx` (the footer's with `from: footer`). Keep event names in English and stable:
 renaming one splits its history in Umami.
 
 ## Internationalization
@@ -406,7 +415,11 @@ screen on.
 ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)), and again
 every Monday for the week's « Coup de cœur » — no preview environment. A
 merged PR is not live until that run is green: check it. It can also be
-started by hand from the Actions tab. Bump `configure-pages`,
+started by hand from the Actions tab. After a successful deploy it pings IndexNow
+(Bing, Yandex…; ChatGPT's web answers draw on Bing's index) with every URL
+of the live sitemap; the key is public by design and is the file
+`public/<key>.txt`, so keep the two in step. That step never fails the run.
+Bump `configure-pages`,
 `upload-pages-artifact` and `deploy-pages` together: mismatched majors upload
 fine and then fail to deploy. The workflow builds and uploads in one job and
 deploys in a second (`needs: build`), which retries once after 30 s: in the

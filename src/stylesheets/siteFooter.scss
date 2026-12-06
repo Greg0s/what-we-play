@@ -1,0 +1,66 @@
+@use "./variables" as *;
+
+/*
+ * Under the list: page chrome, so themed and quiet. A dashed rule sets it
+ * apart from the cards; nothing in it should read as one more game.
+ */
+.site-footer {
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 2px dashed var(--color-line);
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.55;
+
+  &__about {
+    max-width: 68ch;
+    margin: 0;
+  }
+
+  &__title {
+    margin: 22px 0 10px;
+    color: var(--color-text);
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+
+      &[aria-current="page"] {
+        color: var(--color-text);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-text);
+          text-decoration-color: $pink;
+          text-decoration-thickness: 2px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $phone) {
+  .site-footer {
+    margin-top: 48px;
+    font-size: 14px;
+  }
+}

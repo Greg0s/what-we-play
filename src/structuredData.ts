@@ -1,7 +1,7 @@
 import { gameLink, gamesForPlayerCount, type Game } from "./games";
 import type { Language } from "./i18n/config";
 import { translations } from "./i18n/locales";
-import { pageMeta } from "./pageMeta";
+import { pageMeta, previewImage } from "./pageMeta";
 import { SITE_URL, buildUrl, type Route } from "./routes";
 
 /**
@@ -26,7 +26,18 @@ function siteAlternateNames(): string[] {
   return [...new Set(localized), "whatweplay"];
 }
 
+/**
+ * A game you can start alone and others can join is both: « MultiPlayer »
+ * alone told an answer engine that a 1+ game needs company.
+ */
+function playMode(game: Game): string | string[] {
+  if (game.maxPlayers === 1) return "SinglePlayer";
+  if (game.minPlayers === 1) return ["SinglePlayer", "MultiPlayer"];
+  return "MultiPlayer";
+}
+
 function videoGame(game: Game, description: string, language: Language): JsonLd {
+  const t = translations[language];
   return {
     "@type": "VideoGame",
     name: game.name,
@@ -34,7 +45,8 @@ function videoGame(game: Game, description: string, language: Language): JsonLd 
     url: gameLink(game, language),
     gamePlatform: "Web browser",
     applicationCategory: "GameApplication",
-    playMode: game.maxPlayers === 1 ? "SinglePlayer" : "MultiPlayer",
+    genre: t.genres[game.genre].band,
+    playMode: playMode(game),
     numberOfPlayers: {
       "@type": "QuantitativeValue",
       minValue: game.minPlayers,
@@ -65,6 +77,7 @@ export function structuredData(
     description,
     inLanguage: route.language,
     isPartOf: { "@id": `${SITE_URL}/#website` },
+    primaryImageOfPage: previewImage(route.language).url,
     ...(options.dateModified ? { dateModified: options.dateModified } : {}),
     mainEntity: {
       "@type": "ItemList",
@@ -111,7 +124,9 @@ export function structuredData(
           name: t.header.title,
           item: buildUrl({ ...route, isHome: true }),
         },
-        { "@type": "ListItem", position: 2, name: title, item: url },
+        // The page's short name (« Games for 4 players »), as the footer's link
+        // says it: the title carries a count and the site's name already.
+        { "@type": "ListItem", position: 2, name: t.footer.countLink(route.players), item: url },
       ],
     });
   }

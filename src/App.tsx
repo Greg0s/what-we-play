@@ -12,6 +12,7 @@ import {
   LanguageSwitcher,
   PickDrawer,
   PickScreen,
+  SiteFooter,
   Studio,
   ThemeSwitcher,
   Tv,
@@ -202,6 +203,17 @@ function App({ route }: { route: Route }) {
       changePlayers(key === 10 ? Math.max(10, players) : key, "pushState");
     },
   }));
+
+  // The footer's links to the same pages, in words. Back at the top
+  // afterwards: the banner is what changes, and the link sat under the list.
+  const onFooterPlayers = (key: number, event: MouseEvent<HTMLAnchorElement>) => {
+    track("Player count", { players: String(key), from: "footer" });
+    if (!isPlainClick(event)) return;
+    event.preventDefault();
+    changePlayers(key, "pushState");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  };
 
   const drawerOpen = pick.open;
   const mood: Mood = pick.phase
@@ -421,6 +433,8 @@ function App({ route }: { route: Route }) {
           featured={FEATURED_ID}
         />
       </main>
+
+      <SiteFooter players={players} isHome={isHome} onPlayers={onFooterPlayers} />
 
       <div className="fab-dock">
         <button

@@ -177,6 +177,13 @@ export const fr: Translation = {
     close: "Fermer le tirage",
     back: "Retour à la liste",
   },
+  footer: {
+    about: (count: number) =>
+      `À quoi on joue ? réunit ${count} jeux en ligne choisis à la main, à jouer entre amis, en famille ou seul. Tous sont gratuits et se jouent dans le navigateur, sans rien installer : dis combien vous êtes, puis affine par genre, par jeux jouables sur mobile ou sans compte.`,
+    byPlayers: "Jeux par nombre de joueurs",
+    countLink: (players: number) =>
+      players === 1 ? "Jeux à jouer seul" : `Jeux à ${players} joueurs`,
+  },
   install: {
     title: "Garde-nous sous la main",
     native: "Installe À quoi on joue ? et ouvre-le en un geste, même hors ligne.",

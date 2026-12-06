@@ -81,6 +81,9 @@ for (const file of await htmlFiles()) {
         (m) => [m[1], m[2]]
       )
     ),
+    links: new Set(
+      [...html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)].map((m) => `${origin}${m[1]}`)
+    ),
     cards: (html.match(/class="game(?: [^"]*)?"/g) ?? []).length,
     jsonLd: [...html.matchAll(
       /<script type="application\/ld\+json">(.*?)<\/script>/gs
@@ -161,6 +164,16 @@ for (const [url, page] of pages) {
       for (const field of ["name", "url", "description", "numberOfPlayers"]) {
         if (!item?.[field]) fail(`${where} : "${item?.name}" sans ${field}`);
       }
+    }
+  }
+}
+
+// Every page links to every other page of its language (the keypad, the
+// footer, the logo): a page only the sitemap leads to is barely crawled.
+for (const [url, page] of pages) {
+  for (const [other, { lang }] of pages) {
+    if (other !== url && lang === page.lang && !page.links.has(other)) {
+      fail(`${page.file} : aucun lien vers ${other}`);
     }
   }
 }

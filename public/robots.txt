@@ -4,7 +4,8 @@
 User-agent: *
 Allow: /
 
-# Generative engines.
+# Generative engines: their training crawlers, the crawlers that index pages
+# for their search, and the fetchers that read a page when someone asks.
 #
 # Google-Extended and Applebot-Extended do not control crawling at all: they
 # control whether the content may be used to ground AI answers and to train
@@ -12,8 +13,12 @@ Allow: /
 # the coherent choice for a directory whose whole purpose is to be found.
 User-agent: GPTBot
 User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
 User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: PerplexityBot
+User-agent: Perplexity-User
 User-agent: Google-Extended
 User-agent: Applebot-Extended
 Allow: /

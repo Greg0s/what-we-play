@@ -182,6 +182,13 @@ export const en = {
     close: "Close the draw",
     back: "Back to the list",
   },
+  footer: {
+    about: (count: number) =>
+      `What we play? gathers ${count} hand-picked online games to play with friends, with family or on your own. All of them are free and run in the browser, with nothing to install: say how many you are, then narrow it down by genre, to games that work on a phone or to games with no account.`,
+    byPlayers: "Games by number of players",
+    countLink: (players: number) =>
+      players === 1 ? "Games to play alone" : `Games for ${players} players`,
+  },
   install: {
     title: "Keep us at hand",
     native: "Install What we play? and open it in one tap, even offline.",
@@ -474,6 +481,18 @@ export type Translation = {
     note: (count: number, players: number | null) => string;
     close: string;
     back: string;
+  };
+  /**
+   * The page's footer: a short paragraph on what the site is, then a link to
+   * every player-count page with words in it, not just the keypad's digits.
+   * What a crawler or an answer engine reads and quotes, and how it finds the
+   * pages (see docs/seo-geo-audit.md, phase 7).
+   */
+  footer: {
+    about: (count: number) => string;
+    byPlayers: string;
+    /** A player-count page's name, as a link and as its breadcrumb. */
+    countLink: (players: number) => string;
   };
   /** The invitation to install the app (src/components/installPrompt.tsx). */
   install: {
