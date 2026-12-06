@@ -249,7 +249,7 @@ export const fr: Translation = {
     "1-in-8-billion": "Nais au hasard parmi les bébés du jour, quelque part sur Terre, et vis toute une vie tirée de vraies statistiques.",
     "timeguessr": "Devine où et quand une photo historique a été prise. Solo, défi du jour ou duels en 1 contre 1.",
     "abyssion": "Chaque jour, sept questions « Cite un… » : plus ta réponse est rare, plus tu coules profond. Duels en 1 contre 1 avec un compte.",
-    "zequestion": "Crée un salon, partage le code et réponds à des questions de culture générale sur 18 thèmes, jusqu’à 20 amis. Bluff et autres jeux de soirée en plus.",
+    "zequestion": "Quiz de culture générale sur 18 thèmes, Bluff et d’autres jeux de soirée entre amis.",
   },
   gameKeywords: {
     "uwufufu": ["tournoi", "vote", "préféré", "favori", "classement", "opinion", "débat"],
