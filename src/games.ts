@@ -6,7 +6,7 @@ import type { Language } from "./i18n/config";
  * of its own (`$genre-colors` in src/stylesheets/_variables.scss) and a label
  * in every locale (`genres`).
  */
-export const GENRES = ["creative", "words", "trivia", "estimation", "music", "geography", "movies", "fun"] as const;
+export const GENRES = ["party", "words", "trivia", "estimation", "music", "geography", "movies"] as const;
 
 export type Genre = (typeof GENRES)[number];
 

@@ -45,7 +45,7 @@ browser or an in-game setting need nothing.
 ## Adding a game
 
 Add an entry to `src/games.json` with a `genre` (one of `GENRES` in
-`src/games.ts`: creative, words, trivia, estimation, music, geography, movies, fun — it
+`src/games.ts`: party, words, trivia, estimation, music, geography, movies — it
 sets the card's colour and the « Feel like… » chip it falls under), then a
 description and search keywords for it in every locale
 (`gameDescriptions`, `gameKeywords`).

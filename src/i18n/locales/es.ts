@@ -108,14 +108,13 @@ export const es: Translation = {
     readNote: "Leer la nota de la tele",
   },
   genres: {
-    creative: { chip: "Creativo", band: "Creativo" },
+    party: { chip: "Fiesta", band: "Juegos de fiesta" },
     words: { chip: "Palabras", band: "Palabras" },
     trivia: { chip: "Quiz", band: "Quiz y cultura" },
     estimation: { chip: "Estimación", band: "Estimación" },
     music: { chip: "Música", band: "Música" },
     geography: { chip: "Geo", band: "Geografía" },
     movies: { chip: "Cine y juegos", band: "Cine y videojuegos" },
-    fun: { chip: "Para reír", band: "Para reír" },
   },
   pick: {
     button: (players: number) => (players === 1 ? "Elige por mí" : "Elige por nosotros"),
