@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { TbDice5 } from "react-icons/tb";
 import "./App.scss";
 import "./stylesheets/intro.scss";
@@ -149,7 +150,9 @@ function App({ route }: { route: Route }) {
     track("Player count", { players: String(key), from: "footer" });
     if (!isPlainClick(event)) return;
     event.preventDefault();
-    changePlayers(key, "pushState");
+    // The new list is committed before the scroll starts: WebKit drops a smooth
+    // scroll when the page's height changes under it, and left the visitor at the bottom.
+    flushSync(() => changePlayers(key, "pushState"));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };

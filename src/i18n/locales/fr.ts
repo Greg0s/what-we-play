@@ -108,13 +108,13 @@ export const fr: Translation = {
     readNote: "Lire le mot de la télé",
   },
   genres: {
-    drawing: { chip: "Dessin", band: "Dessin" },
+    party: { chip: "Soirée", band: "Jeux de soirée" },
     words: { chip: "Mots", band: "Mots" },
     trivia: { chip: "Quiz", band: "Quiz & culture" },
+    estimation: { chip: "Estimation", band: "Estimation" },
     music: { chip: "Musique", band: "Musique" },
     geography: { chip: "Géo", band: "Géo" },
     movies: { chip: "Ciné & JV", band: "Ciné & jeux vidéo" },
-    fun: { chip: "Pour rire", band: "Pour rire" },
   },
   pick: {
     button: (players: number) => (players === 1 ? "Choisis pour moi" : "Choisis pour nous"),

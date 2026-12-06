@@ -112,13 +112,13 @@ export const en = {
     readNote: "Read the TV's note",
   },
   genres: {
-    drawing: { chip: "Drawing", band: "Drawing" },
+    party: { chip: "Party", band: "Party games" },
     words: { chip: "Words", band: "Words" },
     trivia: { chip: "Trivia", band: "Trivia & culture" },
+    estimation: { chip: "Estimation", band: "Estimation" },
     music: { chip: "Music", band: "Music" },
     geography: { chip: "Geo", band: "Geography" },
     movies: { chip: "Movies & games", band: "Movies & video games" },
-    fun: { chip: "For laughs", band: "Just for laughs" },
   },
   pick: {
     button: (players: number) => (players === 1 ? "Pick for me" : "Pick for us"),

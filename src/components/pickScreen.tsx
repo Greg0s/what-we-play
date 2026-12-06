@@ -36,7 +36,7 @@ function PickLoader({ caption, out }: { caption: string; out: boolean }) {
   return (
     <div className={`ps-loader${out ? " is-gone" : ""}`} aria-hidden="true">
       <div className="ld-art">
-        {(["drawing", "words", "fun"] as const).map((genre) => (
+        {(["party", "words", "music"] as const).map((genre) => (
           <span key={genre} className="ld-fl">
             <i className="ld-sh" />
             <i className={`ld-lb gc-${genre}`} />
@@ -213,7 +213,7 @@ export function PickScreen({
     [genre, mood, spinning],
   );
   const target = list.find((item) => item.id === nextId);
-  const reelStop = Math.max(0, REEL_ORDER.indexOf(target?.genre ?? "drawing"));
+  const reelStop = Math.max(0, REEL_ORDER.indexOf(target?.genre ?? "party"));
   const reelPhase = stops === 0 ? "spin" : stops === 1 ? "stop1" : "stop2";
   const face2d = <TvScreen screen={screen} mood={mood} reelPhase={spinning ? reelPhase : null} reelStop={reelStop} />;
   const glitch = reliefPhase === "glitch" ? (switchCount % 2 ? "sw-glitch-a" : "sw-glitch-b") : "";
