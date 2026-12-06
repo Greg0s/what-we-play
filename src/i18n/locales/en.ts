@@ -253,6 +253,7 @@ export const en = {
     "1-in-8-billion": "Be born as a random baby somewhere on Earth and live one whole life, built from real statistics.",
     "timeguessr": "Guess where and when a historical photo was taken. Solo, daily challenge, or 1v1 duels.",
     "abyssion": "Each day, seven « name a… » questions: the rarer your answer, the deeper you sink. In French; 1v1 duels with an account.",
+    "zequestion": "Create a room, share the code and answer general knowledge questions on 18 themes, up to 20 friends. Bluff and other party games too. In French.",
   },
   gameKeywords: {
     "uwufufu": [
@@ -329,6 +330,7 @@ export const en = {
     "1-in-8-billion": ["life", "simulation", "birth", "countries", "statistics", "world", "story"],
     "timeguessr": ["history", "photo", "year", "date", "map", "geography", "daily", "guess", "geoguessr"],
     "abyssion": ["general knowledge", "name a", "rare answers", "daily", "french", "leaderboard", "submarine"],
+    "zequestion": ["quiz", "trivia", "party", "room code", "bluff", "kahoot", "french", "questions"],
   },
 } as const;
 

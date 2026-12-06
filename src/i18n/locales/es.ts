@@ -251,6 +251,7 @@ export const es: Translation = {
     "1-in-8-billion": "Nace al azar entre los bebés del día, en algún lugar de la Tierra, y vive una vida entera hecha de estadísticas reales.",
     "timeguessr": "Adivina dónde y cuándo se tomó una foto histórica. Solo, reto diario o duelos 1 contra 1.",
     "abyssion": "Cada día, siete preguntas « Nombra un… »: cuanto más rara tu respuesta, más hondo te hundes. En francés; duelos 1 contra 1 con cuenta.",
+    "zequestion": "Crea una sala, comparte el código y responde preguntas de cultura general sobre 18 temas, hasta 20 amigos. También Bluff y otros juegos de fiesta. En francés.",
   },
   gameKeywords: {
     "uwufufu": ["torneo", "votar", "favorito", "clasificación", "opinión", "debate"],
@@ -325,5 +326,6 @@ export const es: Translation = {
     "1-in-8-billion": ["1 entre 8 mil millones", "vida", "simulación", "nacimiento", "países", "estadísticas", "mundo", "historia"],
     "timeguessr": ["historia", "foto", "año", "fecha", "mapa", "geografía", "diario", "adivinar", "geoguessr"],
     "abyssion": ["cultura general", "nombra un", "respuestas raras", "diario", "francés", "clasificación", "submarino"],
+    "zequestion": ["quiz", "trivia", "fiesta", "código", "farol", "kahoot", "francés", "preguntas"],
   },
 };

@@ -656,5 +656,20 @@
     "screenShare": true,
     "mobileFriendly": true,
     "accountNeeded": false
+  },
+  {
+    "id": "zequestion",
+    "name": "ZeQuestion",
+    "added": "2026-12-06",
+    "minPlayers": 2,
+    "maxPlayers": 20,
+    "link": "https://zequestion.fr/",
+    "genre": "trivia",
+    "solo": false,
+    "soloWithStrangers": false,
+    "multiplayer": true,
+    "screenShare": false,
+    "mobileFriendly": true,
+    "accountNeeded": false
   }
 ]
