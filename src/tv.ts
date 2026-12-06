@@ -25,20 +25,22 @@ export type Mood =
 export type ReelPhase = "spin" | "stop1" | "stop2";
 
 export const GENRE_COLORS: Record<Genre, string> = {
-  drawing: "#ff9fd4",
+  creative: "#ff9fd4",
   words: "#ffe14d",
   trivia: "#ffb35c",
+  estimation: "#c5e86c",
   music: "#bba8ff",
   geography: "#8ee5b3",
   movies: "#ff9a86",
   fun: "#7fd8f0",
 };
 
-/** The reels' colour cells, top to bottom (the eighth repeats the first, for the wrap). */
+/** The reels' colour cells, top to bottom (the ninth repeats the first, for the wrap). */
 export const REEL_ORDER: readonly Genre[] = [
-  "drawing",
+  "creative",
   "words",
   "trivia",
+  "estimation",
   "music",
   "geography",
   "movies",

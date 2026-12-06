@@ -108,9 +108,10 @@ export const fr: Translation = {
     readNote: "Lire le mot de la télé",
   },
   genres: {
-    drawing: { chip: "Dessin", band: "Dessin" },
+    creative: { chip: "Créatif", band: "Créatif" },
     words: { chip: "Mots", band: "Mots" },
     trivia: { chip: "Quiz", band: "Quiz & culture" },
+    estimation: { chip: "Estimation", band: "Estimation" },
     music: { chip: "Musique", band: "Musique" },
     geography: { chip: "Géo", band: "Géo" },
     movies: { chip: "Ciné & JV", band: "Ciné & jeux vidéo" },

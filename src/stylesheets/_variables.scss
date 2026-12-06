@@ -11,9 +11,10 @@ $accent-color: $pink;
 
 /* One colour per genre (src/games.ts), shared by the chips, the card bands and the TV's reels. */
 $genre-colors: (
-  drawing: #ff9fd4,
+  creative: #ff9fd4,
   words: #ffe14d,
   trivia: #ffb35c,
+  estimation: #c5e86c,
   music: #bba8ff,
   geography: #8ee5b3,
   movies: #ff9a86,

@@ -41,10 +41,12 @@ How the filters use these fields (`src/catalogue.ts`):
 
 ### Genre
 
-One of `GENRES` in `src/games.ts`: `drawing`, `words`, `trivia`, `music`,
-`geography`, `movies`, `fun`. It sets the card's colour and the « Feel
-like… » chip. An unknown genre fails the build. Guessing games about places
-go in `geography`, quizzes and general knowledge in `trivia`, films, series
+One of `GENRES` in `src/games.ts`: `creative`, `words`, `trivia`,
+`estimation`, `music`, `geography`, `movies`, `fun`. It sets the card's
+colour and the « Feel like… » chip. An unknown genre fails the build.
+Drawing, captions and storytelling go in `creative`, guessing games about
+places in `geography`, quizzes and general knowledge in `trivia`, guessing a
+number (a price, a quantity, which is higher) in `estimation`, films, series
 and video games in `movies`; `fun` is the catch-all for anything else. Don't
 add a genre without also adding its colour (`$genre-colors` in
 `src/stylesheets/_variables.scss`) and its label in every locale (`genres`).
