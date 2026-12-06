@@ -1,8 +1,8 @@
 import { renderToString } from "react-dom/server";
 import App from "./App";
-import { LanguageProvider } from "./i18n";
-import { ReliefProvider } from "./relief";
-import { ThemeProvider } from "./theme";
+import { LanguageProvider } from "./i18n/LanguageProvider";
+import { ReliefProvider } from "./relief/ReliefProvider";
+import { ThemeProvider } from "./theme/ThemeProvider";
 import { DEFAULT_LANGUAGE, LANGUAGES, OG_LOCALES, STORAGE_KEY, type Language } from "./i18n/config";
 import { GENRES, games, gamesForPlayerCount } from "./games";
 import { cardTags } from "./ui";

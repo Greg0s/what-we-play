@@ -1,6 +1,6 @@
 import type { MouseEvent } from "react";
 import { games } from "../games";
-import { useTranslation } from "../i18n";
+import { useTranslation } from "../i18n/useTranslation";
 import { buildPath, PLAYER_COUNT_PAGES } from "../routes";
 import "../stylesheets/siteFooter.scss";
 

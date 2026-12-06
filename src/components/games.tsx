@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from "react";
 import { FaMagnifyingGlass, FaSliders, FaXmark } from "react-icons/fa6";
 import { activeFilterCount, type CatalogueView, type Filters, type GenreChoice } from "../catalogue";
 import { GENRES, gameFavicon, gameLink } from "../games";
-import { useTranslation } from "../i18n";
+import { useTranslation } from "../i18n/useTranslation";
 import { cardTags } from "../ui";
 import { PAWN_PATH } from "../tv";
 import { Game } from "./game";

@@ -1,6 +1,6 @@
 import { createContext } from "react";
 import type { Language } from "./config";
-import type { Translation } from "./locales";
+import type { Translation } from "./locales/en";
 
 export type LanguageContextValue = {
   /** Language currently displayed. */

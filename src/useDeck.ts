@@ -11,7 +11,7 @@ export type Deal = { game: Game; edge: Edge };
  * starts over, never on the game just drawn. A new list (another player count,
  * search, genre or option) is a new deck.
  */
-export function useDeck(list: Game[]) {
+export function useDeck(list: Game[]): () => Deal | null {
   const deck = useRef<{ list: Game[]; drawn: Set<string>; last: string | null }>({
     list,
     drawn: new Set(),

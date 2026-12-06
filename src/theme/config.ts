@@ -28,7 +28,7 @@ export function getStoredThemeMode(): ThemeMode | null {
   }
 }
 
-export function storeThemeMode(mode: ThemeMode) {
+export function storeThemeMode(mode: ThemeMode): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, mode);
   } catch {

@@ -4,38 +4,35 @@ import "./App.scss";
 import "./stylesheets/intro.scss";
 import logo from "../what-we-play.png";
 import { track } from "./analytics";
-import {
-  Games,
-  GlassesSwitch,
-  HowItWorks,
-  InstallPrompt,
-  LanguageSwitcher,
-  PickDrawer,
-  PickScreen,
-  SiteFooter,
-  Studio,
-  ThemeSwitcher,
-  Tv,
-  TvScreen,
-} from "./components/";
+import { Games } from "./components/games";
+import { GlassesSwitch } from "./components/glassesSwitch";
+import { HowItWorks } from "./components/howItWorks";
+import { InstallPrompt } from "./components/installPrompt";
+import { LanguageSwitcher } from "./components/languageSwitcher";
+import { PickDrawer } from "./components/pickDrawer";
+import { PickScreen } from "./components/pickScreen";
+import { SiteFooter } from "./components/siteFooter";
+import { Studio } from "./components/studio";
+import { ThemeSwitcher } from "./components/themeSwitcher";
+import { Tv } from "./components/tv";
+import { TvScreen } from "./components/tvScreen";
 import { cardTags, isPlainClick, type PadKey } from "./ui";
 import { NO_FILTERS, viewCatalogue, type Filters, type GenreChoice } from "./catalogue";
 import { featuredId } from "./featured";
 import { arrivedIds, freshIds } from "./fresh";
 import { DEFAULT_PLAYERS, games, gamesForPlayerCount, type Game } from "./games";
-import { useTranslation } from "./i18n";
-import { DEFAULT_LANGUAGE, detectLanguage } from "./i18n/config";
-import { useIsomorphicLayoutEffect } from "./i18n/useIsomorphicLayoutEffect";
-import { useRelief } from "./relief";
+import { useTranslation } from "./i18n/useTranslation";
+import { prefersReducedMotion } from "./relief/config";
+import { useRelief } from "./relief/useRelief";
 import { createLineMemory, sayLine } from "./pickLines";
-import { buildPath, parseRoute, type Route } from "./routes";
-import { buildScreen, DEFAULT_EYE, eyeColor, GENRE_COLORS, MAX_TILES, type Mood } from "./tv";
-import { useDocumentMeta } from "./useDocumentMeta";
+import { buildPath, type Route } from "./routes";
+import { buildScreen, DEFAULT_EYE, eyeColor, GENRE_COLORS, MAX_TILES } from "./tv";
 import { useDeck } from "./useDeck";
 import { useLastVisit } from "./useLastVisit";
 import { usePick } from "./usePick";
+import { useRouteState, type HistoryMode } from "./useRouteState";
 import { useTimers } from "./useTimers";
-import { useTvMood } from "./useTvMood";
+import { pawnMoodFor, screenMood, useTvMood } from "./useTvMood";
 
 /**
  * Comfortably past the end of the page-load entrance in intro.scss (its last
@@ -58,18 +55,10 @@ const PHONE_QUERY = "(max-width: 639px)";
 type PickScreenState = { list: Game[]; players: number; wide: boolean };
 
 function App({ route }: { route: Route }) {
-  const [players, setPlayers] = useState(route.players);
-  const [isHome, setIsHome] = useState(route.isHome);
-  const { t, language, setLanguage, gameDescription, gameKeywords } = useTranslation();
+  const { players, isHome, goToPlayers, goToHome } = useRouteState(route);
+  const { t, language, gameDescription, gameKeywords } = useTranslation();
   const relief = useRelief();
   const { later } = useTimers();
-
-  // How the next URL change should be recorded. Discrete moves — a language
-  // switch, a key of the keypad — deserve a history entry. Stepping past ten
-  // does not: it would push one entry per click.
-  const historyMode = useRef<"pushState" | "replaceState">("pushState");
-
-  useDocumentMeta({ language, players, isHome });
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -77,54 +66,6 @@ function App({ route }: { route: Route }) {
     }, INTRO_DURATION_MS);
     return () => window.clearTimeout(timeout);
   }, []);
-
-  // A prefixed URL states the language outright, so it wins. Only the
-  // unprefixed entry points fall back to the visitor's own preference, and the
-  // history entry is replaced so Back cannot bounce between / and /fr/.
-  const detected = useRef(false);
-  useIsomorphicLayoutEffect(() => {
-    if (detected.current) return;
-    detected.current = true;
-    if (route.language !== DEFAULT_LANGUAGE) return;
-
-    const preferred = detectLanguage();
-    if (preferred === route.language) return;
-
-    setLanguage(preferred);
-    window.history.replaceState(null, "", buildPath({ language: preferred, players, isHome }));
-  }, [route.language, players, isHome, setLanguage]);
-
-  // Keeps the address bar on the page you are actually looking at, so the URL
-  // stays shareable.
-  //
-  // The mount pass is skipped: the URL is where the route came from, so there is
-  // nothing to write — and this effect would otherwise run holding the language
-  // from before detection ran, pushing the pre-redirect path back on top of it.
-  const synced = useRef(false);
-  useEffect(() => {
-    if (!synced.current) {
-      synced.current = true;
-      return;
-    }
-
-    const path = buildPath({ language, players, isHome });
-    if (window.location.pathname !== path) {
-      window.history[historyMode.current](null, "", path);
-      historyMode.current = "pushState";
-    }
-  }, [language, players, isHome]);
-
-  useEffect(() => {
-    const onPopState = () => {
-      const next = parseRoute(window.location.pathname);
-      setPlayers(next.players);
-      setIsHome(next.isHome);
-      setLanguage(next.language);
-    };
-
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, [setLanguage]);
 
   // ------------------------------------------------------------ the catalogue
 
@@ -174,11 +115,10 @@ function App({ route }: { route: Route }) {
     previous: null,
   });
 
-  const changePlayers = (value: number, mode: "pushState" | "replaceState") => {
+  const changePlayers = (value: number, mode: HistoryMode) => {
     const next = Math.min(MAX_PLAYERS, Math.max(1, value));
     if (next === players && !isHome) return;
     const wasSolo = players === 1 || pick.open || pick.phase !== null;
-    historyMode.current = mode;
     pick.reset();
     tv.onPlayersChange();
     setBump((current) => ({
@@ -187,8 +127,7 @@ function App({ route }: { route: Route }) {
       previous: players,
     }));
     later("bump", 700, () => setBump((current) => ({ ...current, popFrom: -1, previous: null })));
-    setPlayers(next);
-    setIsHome(false);
+    goToPlayers(next, mode);
   };
 
   const keys: PadKey[] = PAD.map((key) => ({
@@ -216,19 +155,8 @@ function App({ route }: { route: Route }) {
   };
 
   const drawerOpen = pick.open;
-  const mood: Mood = pick.phase
-    ? "reels"
-    : count === 0
-      ? "sad"
-      : tv.flash === "read" || tv.flash === "wow"
-        ? tv.flash
-        : tv.flash === "happy" || drawerOpen
-          ? "happy"
-          : "idle";
-
-  // The pawns act out the TV's passing moods but not the open drawer's smile:
-  // they already hop when its floppy lands.
-  const pawnMood: Mood = mood === "happy" && tv.flash !== "happy" ? "idle" : mood;
+  const mood = screenMood({ isSpinning: pick.phase !== null, count, flash: tv.flash, isDrawerOpen: drawerOpen });
+  const pawnMood = pawnMoodFor(mood, tv.flash);
 
   const colorAt = (index: number) => {
     if (pick.phase) return DEFAULT_EYE;
@@ -308,8 +236,9 @@ function App({ route }: { route: Route }) {
     setGenre("all");
     setFilters({ ...NO_FILTERS, fresh: true });
     later("news", 50, () => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.querySelector(".count")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      document
+        .querySelector(".count")
+        ?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
     });
   };
 
@@ -325,13 +254,11 @@ function App({ route }: { route: Route }) {
   const goHome = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!isPlainClick(event)) return;
     event.preventDefault();
-    historyMode.current = "pushState";
     pick.reset();
     setQuery("");
     setGenre("all");
     setFilters(NO_FILTERS);
-    setPlayers(DEFAULT_PLAYERS);
-    setIsHome(true);
+    goToHome();
   };
 
   return (

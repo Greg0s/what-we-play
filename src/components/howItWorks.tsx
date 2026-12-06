@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FaCircleQuestion, FaXmark } from "react-icons/fa6";
 import "../stylesheets/howItWorks.scss";
-import { useTranslation } from "../i18n";
+import { useTranslation } from "../i18n/useTranslation";
 
 const PORTFOLIO_URL = "https://gregoiretinn.es";
 

@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { FaMoon, FaSun } from "react-icons/fa6";
 import "../stylesheets/themeSwitcher.scss";
-import { useTranslation } from "../i18n";
-import { nextThemeMode, useTheme, type ThemeMode } from "../theme";
+import { useTranslation } from "../i18n/useTranslation";
+import { nextThemeMode, type ThemeMode } from "../theme/config";
+import { useTheme } from "../theme/useTheme";
 
 /** The icon shows the mode that's currently active. */
 const MODE_ICON: Record<ThemeMode, typeof FaMoon> = {

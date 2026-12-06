@@ -2,8 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { FaChevronLeft, FaUsers } from "react-icons/fa6";
 import { TbArrowUpRight, TbDice5 } from "react-icons/tb";
 import { gameLink, type Game } from "../games";
-import { useTranslation } from "../i18n";
-import { useRelief } from "../relief";
+import { useTranslation } from "../i18n/useTranslation";
+import { useRelief } from "../relief/useRelief";
 import { prefersReducedMotion } from "../relief/config";
 import { chooseSay, sayLine, type LineMemory, type Say } from "../pickLines";
 import { buildScreen, GENRE_COLORS, PAWN_HOP_MS, REEL_ORDER, type Mood } from "../tv";

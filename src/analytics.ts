@@ -10,6 +10,6 @@ type Umami = { track: (event: string, data?: Record<string, string>) => void };
  * on such a link it follows `href` itself once the event is sent, so the page
  * reloads. Track those from their click handler with this.
  */
-export function track(event: string, data?: Record<string, string>) {
+export function track(event: string, data?: Record<string, string>): void {
   (window as Window & { umami?: Umami }).umami?.track(event, data);
 }

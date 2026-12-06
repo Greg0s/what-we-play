@@ -1,8 +1,8 @@
 import { FaArrowUpFromBracket, FaRegSquarePlus, FaXmark } from "react-icons/fa6";
 import "../stylesheets/install.scss";
 import logo from "../../what-we-play.png";
-import { useTranslation } from "../i18n";
-import { useInstallPrompt } from "../install";
+import { useTranslation } from "../i18n/useTranslation";
+import { useInstallPrompt } from "../install/useInstallPrompt";
 
 /**
  * A small card in a corner (above « Pick for us » on phones) inviting likely

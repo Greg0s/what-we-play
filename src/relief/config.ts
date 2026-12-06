@@ -26,7 +26,7 @@ export function getStoredRelief(): ReliefMode | null {
   }
 }
 
-export function storeRelief(mode: ReliefMode) {
+export function storeRelief(mode: ReliefMode): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, mode);
   } catch {

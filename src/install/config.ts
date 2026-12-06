@@ -32,10 +32,30 @@ export type InstallState = {
 
 const EMPTY: InstallState = { visits: 0, plays: 0, dismissals: 0, dismissedAt: 0, installed: false };
 
+/**
+ * The stored state, field by field: storage is written by older versions of
+ * the site (or by hand), so anything missing or of the wrong type falls back
+ * to its empty value rather than turning a count into NaN.
+ */
+export function parseInstallState(value: unknown): InstallState {
+  const stored = typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {};
+  const count = (key: keyof InstallState): number => {
+    const field = stored[key];
+    return typeof field === "number" && Number.isFinite(field) ? field : 0;
+  };
+  return {
+    visits: count("visits"),
+    plays: count("plays"),
+    dismissals: count("dismissals"),
+    dismissedAt: count("dismissedAt"),
+    installed: stored.installed === true,
+  };
+}
+
 export function readInstallState(): InstallState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? { ...EMPTY, ...(JSON.parse(raw) as Partial<InstallState>) } : { ...EMPTY };
+    return raw ? parseInstallState(JSON.parse(raw)) : { ...EMPTY };
   } catch {
     return { ...EMPTY };
   }

@@ -14,8 +14,10 @@ export type PageMeta = { title: string; description: string };
  */
 const PREVIEW_VERSION = 1;
 
+export type PreviewImage = { url: string; alt: string; width: number; height: number };
+
 /** The link preview of every page in a language, drawn by scripts/og-image.js. */
-export function previewImage(language: Language) {
+export function previewImage(language: Language): PreviewImage {
   return {
     url: `${SITE_URL}/what-we-play-preview-${language}.jpg?v=${PREVIEW_VERSION}`,
     alt: translations[language].preview.alt,
