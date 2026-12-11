@@ -436,4 +436,8 @@ on every PR, so a broken build or user-facing flow is caught before `main`.
   the Rendering, URLs, Structured data and Performance choices above.
 - [docs/adding-a-game.md](docs/adding-a-game.md) — adding a game: how to
   fill each field of `games.json`, and the description and keywords.
+- [docs/portfolio-preview.md](docs/portfolio-preview.md) — running the site
+  for the portfolio's video preview: start state, storyboard, selectors and
+  what escapes a frozen clock. Update it when a selector, storage key or the
+  draw's timings change.
 - [README.md](README.md) — adding a language, planned features.
